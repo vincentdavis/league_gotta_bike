@@ -24,7 +24,7 @@
 
     <!-- Unified Search Form -->
     <div class="mb-8">
-        <form method="get" action="{% url 'organizations:league_list' %}" class="max-w-2xl">
+        <form method="get" action="{% url 'organizations:browse_organizations' %}" class="max-w-2xl">
             <div class="flex gap-2">
                 <div class="form-control flex-1">
                     <input
@@ -42,7 +42,7 @@
                     Search
                 </button>
                 {% if search_query %}
-                    <a href="{% url 'organizations:league_list' %}" class="btn btn-ghost">
+                    <a href="{% url 'organizations:browse_organizations' %}" class="btn btn-ghost">
                         Clear
                     </a>
                 {% endif %}
@@ -141,7 +141,7 @@
         {% if search_query %}
             <p class="text-gray-500 text-lg mt-4">No results found for "{{ search_query }}"</p>
             <p class="text-gray-400 text-sm mt-2">Try adjusting your search terms</p>
-            <a href="{% url 'organizations:league_list' %}" class="btn btn-primary btn-sm mt-4">
+            <a href="{% url 'organizations:browse_organizations' %}" class="btn btn-primary btn-sm mt-4">
                 Clear Search
             </a>
         {% else %}

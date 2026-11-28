@@ -11,13 +11,6 @@
             <p class="text-base-content/70">Enhance your account security with multi-factor authentication.</p>
         </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <div role="alert" class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% else %}alert-info{% endif %} mb-4">
-                    <span>{{ message }}</span>
-                </div>
-            {% endfor %}
-        {% endif %}
 
         <div class="grid gap-6 md:grid-cols-2">
             <!-- Authenticator App (TOTP) -->

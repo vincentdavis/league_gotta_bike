@@ -11,13 +11,6 @@
             <p class="text-base-content/70">Create new backup codes to access your account if you lose access to your authentication methods.</p>
         </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <div role="alert" class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% elif message.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %} mb-4">
-                    <span>{{ message }}</span>
-                </div>
-            {% endfor %}
-        {% endif %}
 
         <div class="card bg-base-100 shadow-xl">
             <div class="card-body">

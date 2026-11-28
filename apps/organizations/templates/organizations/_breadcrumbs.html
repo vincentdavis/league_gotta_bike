@@ -15,7 +15,7 @@ current-page label; when set, the org crumb links back to the hub.
 {% if organization %}
 <nav aria-label="Breadcrumb" class="mb-4">
     <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500">
-        <li><a href="{% url 'organizations:league_list' %}" class="hover:text-gray-700">Browse</a></li>
+        <li><a href="{% url 'organizations:browse_organizations' %}" class="hover:text-gray-700">Browse</a></li>
         {% if organization.parent %}
             <li aria-hidden="true">/</li>
             <li><a href="{{ organization.parent.get_absolute_url }}" class="hover:text-gray-700">{{ organization.parent.name }}</a></li>

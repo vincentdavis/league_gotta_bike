@@ -11,13 +11,6 @@
             <p class="text-base-content/70">Save these codes in a secure location. Each code can only be used once.</p>
         </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <div role="alert" class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% elif message.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %} mb-4">
-                    <span>{{ message }}</span>
-                </div>
-            {% endfor %}
-        {% endif %}
 
         <div class="card bg-base-100 shadow-xl">
             <div class="card-body">

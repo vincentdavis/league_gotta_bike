@@ -13,16 +13,6 @@
         </p>
     </div>
 
-    {% if messages %}
-        <div class="space-y-2 mb-6">
-            {% for message in messages %}
-                <div role="alert" class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %}">
-                    <span>{{ message }}</span>
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-
     <div class="grid gap-6 md:grid-cols-2">
         <!-- SMS test -->
         <div class="card bg-base-100 shadow-md border border-base-300">
