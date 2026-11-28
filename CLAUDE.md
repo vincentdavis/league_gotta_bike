@@ -253,7 +253,7 @@ Multi-factor authentication is enabled with the following options:
 - **TOTP (Time-based One-Time Password)**: 6-digit codes via authenticator apps (Google Authenticator, Authy, 1Password)
 - **WebAuthn/Passkeys**: Hardware security keys and biometric authentication
 - **Recovery Codes**: 10 backup codes for account recovery
-- **Settings**: Configure via Django admin or user account settings at `/accounts/mfa/`
+- **Settings**: Configure via Django admin or user account settings at `/accounts/2fa/` (`/accounts/mfa/` redirects there)
 
 #### Key Settings
 ```python
@@ -275,7 +275,7 @@ MFA_PASSKEY_SIGNUP_ENABLED = True
 - `/accounts/email/` - Email address management
 - `/accounts/password/change/` - Change password
 - `/accounts/confirm-email/` - Email verification code entry (custom with resend)
-- `/accounts/mfa/` - Two-factor authentication management
+- `/accounts/2fa/` - Two-factor authentication management (allauth's path; `/accounts/mfa/` redirects here)
 - `/accounts/verify-phone/send/` - Send SMS verification code
 - `/accounts/verify-phone/confirm/` - Confirm SMS verification code
 
