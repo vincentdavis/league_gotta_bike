@@ -109,6 +109,7 @@ INSTALLED_APPS = ["daphne"] + DEFAULT_APPS + LOCAL_APPS + ADDON_APPS
 AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
+    "league_gotta_bike.health.HealthCheckMiddleware",  # /healthz, before host validation
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",  # Serve static files with WhiteNoise
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -150,6 +151,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "league_gotta_bike.context_processors.mfa_settings",
                 "league_gotta_bike.context_processors.site_settings",
+                "league_gotta_bike.context_processors.deploy_info",
             ],
         },
     },

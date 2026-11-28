@@ -221,6 +221,15 @@
                     </svg>
                 </a>
             </div>
+
+            {% if DEPLOY_COMMIT_SHORT or DEPLOYED_AT %}
+            <!-- Deploy info -->
+            <p class="text-center text-xs text-gray-400 mt-3 font-mono">
+                {% if DEPLOY_COMMIT_SHORT %}<a href="https://github.com/vincentdavis/league_gotta_bike/commit/{{ DEPLOY_COMMIT }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="hover:text-primary transition-colors">{{ DEPLOY_COMMIT_SHORT }}</a>{% endif %}{% if DEPLOY_COMMIT_SHORT and DEPLOYED_AT %} · {% endif %}{% if DEPLOYED_AT %}deployed {{ DEPLOYED_AT }}{% endif %}
+            </p>
+            {% endif %}
         </div>
     </footer>
     <script>

@@ -3,6 +3,9 @@
 # Exit immediately if a command exits with a non-zero status.
 set -e
 
+# Record when this deploy started (UTC), shown in the site footer with the commit.
+export DEPLOYED_AT="$(date -u +'%Y-%m-%d %H:%M UTC')"
+
 # Run Django migrations.
 echo "Running migrations..."
 uv run manage.py migrate --noinput
