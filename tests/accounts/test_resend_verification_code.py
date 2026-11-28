@@ -4,6 +4,7 @@ Emails go to Django's in-memory outbox; nothing is sent for real.
 """
 
 import re
+import secrets
 
 from allauth.account.internal.flows.email_verification import (
     consume_email_verification_rate_limit,
@@ -39,6 +40,7 @@ class ResendVerificationCodeTestCase(TestCase):
     def setUp(self):
         """Sign up, which leaves a pending email verification in the session."""
         cache.clear()  # allauth rate limits live in the cache
+        password = secrets.token_urlsafe(16)
         response = self.client.post(
             reverse("account_signup"),
             {
@@ -46,8 +48,8 @@ class ResendVerificationCodeTestCase(TestCase):
                 "username": "resenduser",
                 "first_name": "Re",
                 "last_name": "Send",
-                "password1": "a-Strong-pass-9137",
-                "password2": "a-Strong-pass-9137",
+                "password1": password,
+                "password2": password,
             },
         )
         self.assertEqual(response.status_code, 302)
