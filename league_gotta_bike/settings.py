@@ -9,6 +9,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import importlib.util
 from pathlib import Path
 
 import dj_database_url
@@ -88,7 +89,13 @@ ADDON_APPS = [
     "phonenumber_field",
     "django_htmx",
 ]
-if DEBUG:
+# Debug tools live in the dev dependency group, which the Docker image leaves out, so they
+# are only enabled when DEBUG is on *and* they are installed (DEBUG=True in a container
+# would otherwise crash on import).
+DEBUG_TOOLS = DEBUG and all(
+    importlib.util.find_spec(m) for m in ("debug_toolbar", "django_browser_reload", "reset_migrations")
+)
+if DEBUG_TOOLS:
     ADDON_APPS += ["debug_toolbar", "django_browser_reload", "reset_migrations"]
 
 # Add django-storages if using R2
@@ -115,7 +122,7 @@ MIDDLEWARE = [
 ]
 
 # Add debug middleware only in DEBUG mode
-if DEBUG:
+if DEBUG_TOOLS:
     MIDDLEWARE += [
         "debug_toolbar.middleware.DebugToolbarMiddleware",
         "django_browser_reload.middleware.BrowserReloadMiddleware",

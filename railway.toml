@@ -1,0 +1,12 @@
+# Railway config-as-code. Applies to every service deployed from this code (the DEV
+# service on push to `dev`, and PRODUCTION on `railway up`) and overrides the builder
+# chosen in the dashboard.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# No startCommand: the image's CMD (entrypoint.sh) runs migrations, the task worker
+# and Daphne.
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

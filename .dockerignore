@@ -57,3 +57,9 @@ node_modules/
 .coverage
 htmlcov/
 .tox/
+# Local uv virtualenv (the image builds its own; a macOS .venv would break it)
+.venv/
+
+# Build output (regenerated in the image)
+staticfiles/
+theme/static/css/dist/

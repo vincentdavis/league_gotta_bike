@@ -33,7 +33,7 @@ urlpatterns = [
 ]
 
 # Development-only URLs
-if settings.DEBUG:
+if settings.DEBUG_TOOLS:
     # Django Debug Toolbar
     urlpatterns += [
         path('__debug__/', include('debug_toolbar.urls')),
@@ -44,7 +44,8 @@ if settings.DEBUG:
         path('__reload__/', include('django_browser_reload.urls')),
     ]
 
-    # Serve media files in development
+# Serve media files in development
+if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 # Membership URLs (before organizations due to more specific patterns)
