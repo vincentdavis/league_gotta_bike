@@ -119,7 +119,12 @@ pytest tests/mobile_api/
 ## Security Considerations
 
 - All endpoints should require authentication unless specifically public
-- Implement rate limiting for API endpoints
+- Login (`POST /api/mobile/auth/login`) enforces two-factor authentication: users with
+  MFA must send `mfa_code` (an authenticator app code or a recovery code). Without it the
+  endpoint answers 401 with `error: "mfa_required"`; send the same request again with the
+  code. Accounts that only have passkeys/security keys get `error: "mfa_unsupported"`.
+- Failed logins and wrong MFA codes share allauth's `login_failed` rate limit with the web
+  login, and answer 429 when it is hit. Other endpoints are not rate limited yet.
 - Use HTTPS in production
 - Validate and sanitize all input data
 - Follow Django security best practices
