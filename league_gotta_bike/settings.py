@@ -66,6 +66,8 @@ DEFAULT_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    # allauth's passkey list template (mfa/webauthn/authenticator_list.html) loads {% humanize %}
+    "django.contrib.humanize",
 ]
 LOCAL_APPS = ["accounts", "apps.organizations", "apps.membership", "apps.events", "apps.messaging", "apps.sponsors", "apps.mobile_api", "apps.analytics"]
 
