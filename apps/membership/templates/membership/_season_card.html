@@ -1,7 +1,7 @@
 {% load static %}
 
 <!-- Season Card Component -->
-<div class="card bg-white shadow hover:shadow-lg transition-shadow">
+<div class="card bg-base-100 shadow hover:shadow-lg transition-shadow">
     <div class="card-body">
         <!-- Season Header -->
         <div class="flex items-start justify-between mb-3">
@@ -31,15 +31,15 @@
         <!-- Season Dates -->
         <div class="grid grid-cols-2 gap-3 mb-3 text-sm">
             <div>
-                <div class="text-gray-500">Season</div>
+                <div class="text-base-content/60">Season</div>
                 <div class="font-semibold">{{ season.start_date|date:"M d" }} - {{ season.end_date|date:"M d, Y" }}</div>
             </div>
             <div>
-                <div class="text-gray-500">Registration</div>
+                <div class="text-base-content/60">Registration</div>
                 {% if season.registration_is_open %}
                 <div class="font-semibold text-success">Open</div>
                 {% if season.registration_close_date %}
-                <div class="text-xs text-gray-500">Until {{ season.registration_close_date|date:"M d" }}</div>
+                <div class="text-xs text-base-content/60">Until {{ season.registration_close_date|date:"M d" }}</div>
                 {% endif %}
                 {% else %}
                 <div class="font-semibold text-error">Closed</div>
@@ -50,15 +50,15 @@
         <!-- Capacity -->
         <div class="flex items-center gap-4 mb-3 text-sm">
             <div>
-                <span class="text-gray-500">Members:</span>
+                <span class="text-base-content/60">Members:</span>
                 <span class="font-semibold">{{ season.get_registered_count }}</span>
                 {% if season.max_members %}
-                <span class="text-gray-500">/ {{ season.max_members }}</span>
+                <span class="text-base-content/60">/ {{ season.max_members }}</span>
                 {% endif %}
             </div>
             {% if season.default_membership_fee %}
             <div>
-                <span class="text-gray-500">Fee:</span>
+                <span class="text-base-content/60">Fee:</span>
                 <span class="font-semibold">${{ season.default_membership_fee }}</span>
             </div>
             {% endif %}
@@ -66,7 +66,7 @@
 
         <!-- Description (if provided) -->
         {% if season.description %}
-        <p class="text-sm text-gray-600 mb-4 line-clamp-2">{{ season.description }}</p>
+        <p class="text-sm text-base-content/70 mb-4 line-clamp-2">{{ season.description }}</p>
         {% endif %}
 
         <!-- Action Buttons -->

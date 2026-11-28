@@ -7,13 +7,13 @@
     <div class="card bg-base-100 shadow-xl">
         <div class="card-body">
             <h2 class="card-title text-error">Delete Invite Link</h2>
-            <p class="text-gray-600 mt-2">
+            <p class="text-base-content/70 mt-2">
                 Are you sure you want to delete the invite link
                 <strong>"{{ object.label|default:"Invite Link" }}"</strong>
                 for {{ organization.name }}?
             </p>
             {% if object.use_count > 0 %}
-            <p class="text-sm text-gray-500 mt-1">
+            <p class="text-sm text-base-content/60 mt-1">
                 This link has been used {{ object.use_count }} time{{ object.use_count|pluralize }}.
             </p>
             {% endif %}

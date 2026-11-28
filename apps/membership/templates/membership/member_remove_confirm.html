@@ -20,12 +20,12 @@
                 </span>
             </div>
             {% else %}
-            <p class="text-gray-600 mt-2">
+            <p class="text-base-content/70 mt-2">
                 Are you sure you want to remove
                 <strong>{{ object.user.get_full_name }}</strong>
                 from <strong>{{ organization.name }}</strong>?
             </p>
-            <p class="text-sm text-gray-500 mt-1">
+            <p class="text-sm text-base-content/60 mt-1">
                 They will lose access to member-only pages, chats, and events. Their
                 {{ object.get_permission_level_display|lower }} permissions will be revoked.
                 You can invite them back later.

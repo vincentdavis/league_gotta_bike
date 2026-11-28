@@ -10,12 +10,12 @@
             <div>
                 <h1 class="text-3xl font-bold mb-2">{{ room.name }}</h1>
                 {% if room.organization %}
-                <p class="text-gray-600">{{ room.organization.name }} - {{ room.get_room_type_display }}</p>
+                <p class="text-base-content/70">{{ room.organization.name }} - {{ room.get_room_type_display }}</p>
                 {% else %}
-                <p class="text-gray-600">{{ room.get_room_type_display }}</p>
+                <p class="text-base-content/70">{{ room.get_room_type_display }}</p>
                 {% endif %}
                 {% if room.description %}
-                <p class="text-gray-500 text-sm mt-1">{{ room.description }}</p>
+                <p class="text-base-content/60 text-sm mt-1">{{ room.description }}</p>
                 {% endif %}
             </div>
             {% if room.organization %}
@@ -34,7 +34,7 @@
         <div class="card-body p-0">
             <!-- Messages Area -->
             <div id="chat-messages" class="h-96 overflow-y-auto p-6 space-y-4 bg-base-200">
-                <div class="text-center text-gray-500 text-sm py-4">
+                <div class="text-center text-base-content/60 text-sm py-4">
                     <p>Welcome to {{ room.name }}</p>
                     <p class="text-xs mt-1">Messages will appear here</p>
                 </div>
@@ -46,7 +46,7 @@
                     <input
                         type="text"
                         id="chat-message-input"
-                        class="input input-bordered flex-1"
+                        class="input flex-1"
                         placeholder="Type your message..."
                         autocomplete="off"
                     >
@@ -58,7 +58,7 @@
                     </button>
                 </div>
                 <div id="connection-status" class="mt-2 text-sm">
-                    <span class="text-gray-500">Initializing chat...</span>
+                    <span class="text-base-content/60">Initializing chat...</span>
                 </div>
             </div>
         </div>

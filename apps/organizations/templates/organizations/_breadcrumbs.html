@@ -13,20 +13,20 @@ Optional context var `breadcrumb_section` (a string) appends a trailing
 current-page label; when set, the org crumb links back to the hub.
 {% endcomment %}
 {% if organization %}
-<nav aria-label="Breadcrumb" class="mb-4">
-    <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500">
-        <li><a href="{% url 'organizations:browse_organizations' %}" class="hover:text-gray-700">Browse</a></li>
+<nav aria-label="Breadcrumb" class="mb-4 px-4 sm:px-0">
+    <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-base-content/60">
+        <li><a href="{% url 'organizations:browse_organizations' %}" class="hover:text-base-content">Browse</a></li>
         {% if organization.parent %}
             <li aria-hidden="true">/</li>
-            <li><a href="{{ organization.parent.get_absolute_url }}" class="hover:text-gray-700">{{ organization.parent.name }}</a></li>
+            <li><a href="{{ organization.parent.get_absolute_url }}" class="hover:text-base-content">{{ organization.parent.name }}</a></li>
         {% endif %}
         <li aria-hidden="true">/</li>
         {% if breadcrumb_section %}
-            <li><a href="{{ organization.get_absolute_url }}" class="hover:text-gray-700">{{ organization.name }}</a></li>
+            <li><a href="{{ organization.get_absolute_url }}" class="hover:text-base-content">{{ organization.name }}</a></li>
             <li aria-hidden="true">/</li>
-            <li class="text-gray-900 font-medium" aria-current="page">{{ breadcrumb_section }}</li>
+            <li class="text-base-content font-medium" aria-current="page">{{ breadcrumb_section }}</li>
         {% else %}
-            <li><a href="{{ organization.get_absolute_url }}" class="text-gray-900 font-medium hover:underline">{{ organization.name }}</a></li>
+            <li><a href="{{ organization.get_absolute_url }}" class="text-base-content font-medium hover:underline">{{ organization.name }}</a></li>
         {% endif %}
     </ol>
 </nav>

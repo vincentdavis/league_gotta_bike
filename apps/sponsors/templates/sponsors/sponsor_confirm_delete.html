@@ -7,12 +7,12 @@
 <div class="px-4 sm:px-0 max-w-2xl mx-auto">
     <!-- Header -->
     <div class="mb-6">
-        <h2 class="text-3xl font-bold text-gray-900 mb-2">Delete Sponsor</h2>
-        <p class="text-gray-600">Are you sure you want to delete this sponsor?</p>
+        <h2 class="text-3xl font-bold text-base-content mb-2">Delete Sponsor</h2>
+        <p class="text-base-content/70">Are you sure you want to delete this sponsor?</p>
     </div>
 
     <!-- Confirmation Card -->
-    <div class="bg-white shadow rounded-lg p-6 border-l-4 border-error">
+    <div class="bg-base-100 shadow rounded-lg p-6 border-l-4 border-error">
         <div class="flex items-start mb-6">
             <div class="flex-shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-error" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -20,20 +20,20 @@
                 </svg>
             </div>
             <div class="ml-4 flex-1">
-                <h3 class="text-lg font-semibold text-gray-900 mb-2">Warning: This action cannot be undone</h3>
-                <p class="text-gray-600 mb-4">
+                <h3 class="text-lg font-semibold text-base-content mb-2">Warning: This action cannot be undone</h3>
+                <p class="text-base-content/70 mb-4">
                     You are about to permanently delete <strong>{{ sponsor.name }}</strong>.
                     All sponsor information including images will be removed from the system.
                 </p>
 
                 <!-- Sponsor Details -->
-                <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                <div class="bg-base-200 rounded-lg p-4 mb-4">
                     <div class="flex items-center gap-4">
                         {% if sponsor.logo %}
                         <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" class="h-16 w-16 object-contain">
                         {% endif %}
                         <div>
-                            <h4 class="font-semibold text-gray-900">{{ sponsor.name }}</h4>
+                            <h4 class="font-semibold text-base-content">{{ sponsor.name }}</h4>
                             {% if sponsor.is_global %}
                             <span class="badge badge-primary badge-sm">Global Sponsor</span>
                             {% else %}

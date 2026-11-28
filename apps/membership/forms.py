@@ -15,7 +15,7 @@ class MembershipInviteForm(forms.Form):
     user_identifier = forms.CharField(
         max_length=254,
         widget=forms.TextInput(attrs={
-            'class': 'input input-bordered w-full',
+            'class': 'input w-full',
             'placeholder': 'Enter username or email address',
             'autocomplete': 'off'
         }),
@@ -31,7 +31,7 @@ class MembershipInviteForm(forms.Form):
         ],
         initial=Membership.MEMBER,
         widget=forms.Select(attrs={
-            'class': 'select select-bordered w-full'
+            'class': 'select w-full'
         }),
         label='Permission Level',
         help_text='Select the permission level for this member'
@@ -40,7 +40,7 @@ class MembershipInviteForm(forms.Form):
     message = forms.CharField(
         required=False,
         widget=forms.Textarea(attrs={
-            'class': 'textarea textarea-bordered w-full',
+            'class': 'textarea w-full',
             'rows': 3,
             'placeholder': 'Optional message to include with the invitation'
         }),
@@ -91,7 +91,7 @@ class MembershipPermissionUpdateForm(forms.ModelForm):
         fields = ['permission_level']
         widgets = {
             'permission_level': forms.Select(attrs={
-                'class': 'select select-bordered w-full'
+                'class': 'select w-full'
             })
         }
 
@@ -125,7 +125,7 @@ class MembershipStatusUpdateForm(forms.ModelForm):
         fields = ['status']
         widgets = {
             'status': forms.Select(attrs={
-                'class': 'select select-bordered w-full'
+                'class': 'select w-full'
             })
         }
 
@@ -138,7 +138,7 @@ class MembershipFeeUpdateForm(forms.ModelForm):
         fields = ['membership_fee']
         widgets = {
             'membership_fee': forms.NumberInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'step': '0.01',
                 'min': '0'
             })
@@ -154,7 +154,7 @@ class MembershipRequestForm(forms.Form):
     message = forms.CharField(
         required=False,
         widget=forms.Textarea(attrs={
-            'class': 'textarea textarea-bordered w-full',
+            'class': 'textarea w-full',
             'rows': 4,
             'placeholder': 'Tell us why you want to join this organization (optional)'
         }),
@@ -187,7 +187,7 @@ class MembershipRequestDecisionForm(forms.Form):
         ],
         initial=Membership.MEMBER,
         widget=forms.Select(attrs={
-            'class': 'select select-bordered w-full'
+            'class': 'select w-full'
         }),
         label='Assign Permission Level',
         help_text='If approved, assign this permission level to the member'
@@ -196,7 +196,7 @@ class MembershipRequestDecisionForm(forms.Form):
     admin_note = forms.CharField(
         required=False,
         widget=forms.Textarea(attrs={
-            'class': 'textarea textarea-bordered w-full',
+            'class': 'textarea w-full',
             'rows': 2,
             'placeholder': 'Optional note about this decision'
         }),
@@ -239,16 +239,16 @@ class InviteLinkCreateForm(forms.ModelForm):
         fields = ['label', 'max_uses', 'expires_at']
         widgets = {
             'label': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'e.g. Spring 2026 sign-up',
             }),
             'max_uses': forms.NumberInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'min': '1',
                 'placeholder': 'Leave blank for unlimited',
             }),
             'expires_at': forms.DateTimeInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'datetime-local',
             }),
         }

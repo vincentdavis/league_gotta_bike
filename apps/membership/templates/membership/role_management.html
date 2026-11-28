@@ -5,8 +5,8 @@
 {% block content %}
 <div class="max-w-3xl mx-auto px-4 py-8">
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">Manage Organizational Roles</h1>
-        <p class="text-gray-600">Assign roles for {{ membership.user.get_full_name }} in {{ organization.name }}</p>
+        <h1 class="text-3xl font-bold text-base-content mb-2">Manage Organizational Roles</h1>
+        <p class="text-base-content/70">Assign roles for {{ membership.user.get_full_name }} in {{ organization.name }}</p>
     </div>
 
     <div class="card bg-base-100 shadow-xl">
@@ -14,15 +14,15 @@
             <!-- Member Info -->
             <div class="bg-base-200 rounded-lg p-4 mb-6">
                 <div class="flex items-center gap-4">
-                    <div class="avatar placeholder">
+                    <div class="avatar avatar-placeholder">
                         <div class="bg-primary text-primary-content rounded-full w-16">
                             <span class="text-xl">{{ membership.user.first_name.0|upper }}{{ membership.user.last_name.0|upper }}</span>
                         </div>
                     </div>
                     <div class="flex-1">
-                        <h2 class="text-xl font-bold text-gray-900">{{ membership.user.get_full_name }}</h2>
-                        <p class="text-sm text-gray-600">{{ membership.get_permission_level_display }} in {{ organization.name }}</p>
-                        <p class="text-sm text-gray-500">Joined: {{ membership.join_date|date:"M d, Y" }}</p>
+                        <h2 class="text-xl font-bold text-base-content">{{ membership.user.get_full_name }}</h2>
+                        <p class="text-sm text-base-content/70">{{ membership.get_permission_level_display }} in {{ organization.name }}</p>
+                        <p class="text-sm text-base-content/60">Joined: {{ membership.join_date|date:"M d, Y" }}</p>
                     </div>
                 </div>
             </div>
@@ -56,30 +56,30 @@
                 {% endif %}
 
                 <!-- Roles Field -->
-                <div class="form-control mb-6">
-                    <label class="label">
-                        <span class="label-text font-medium text-lg">{{ form.roles.label }}</span>
+                <div class="fieldset mb-6">
+                    <label class="fieldset-label">
+                        <span class="text-sm text-base-content font-medium text-lg">{{ form.roles.label }}</span>
                     </label>
                     {% if form.roles.help_text %}
-                    <label class="label">
-                        <span class="label-text-alt text-gray-500 mb-3">{{ form.roles.help_text }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-base-content/60 mb-3">{{ form.roles.help_text }}</span>
                     </label>
                     {% endif %}
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {% for choice in form.roles %}
-                        <div class="form-control">
-                            <label class="label cursor-pointer justify-start gap-3 p-3 border border-gray-200 rounded-lg hover:bg-base-200">
+                        <div class="fieldset">
+                            <label class="fieldset-label cursor-pointer justify-start gap-3 p-3 border border-base-300 rounded-lg hover:bg-base-200">
                                 {{ choice.tag }}
-                                <span class="label-text">{{ choice.choice_label }}</span>
+                                <span class="text-sm text-base-content">{{ choice.choice_label }}</span>
                             </label>
                         </div>
                         {% endfor %}
                     </div>
 
                     {% if form.roles.errors %}
-                    <label class="label">
-                        <span class="label-text-alt text-error">{{ form.roles.errors.0 }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-error">{{ form.roles.errors.0 }}</span>
                     </label>
                     {% endif %}
                 </div>

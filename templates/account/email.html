@@ -105,16 +105,16 @@
                 <form method="post" action="{% url 'account_email' %}" class="space-y-4">
                     {% csrf_token %}
 
-                    <div class="form-control">
-                        <label class="label" for="id_email">
-                            <span class="label-text font-semibold">Add Email Address</span>
+                    <div class="fieldset">
+                        <label class="fieldset-label" for="id_email">
+                            <span class="text-sm text-base-content font-semibold">Add Email Address</span>
                         </label>
                         <div class="join w-full">
                             <input
                                 type="email"
                                 name="email"
                                 id="id_email"
-                                class="input input-bordered join-item flex-1"
+                                class="input join-item flex-1"
                                 placeholder="email@example.com"
                                 required
                             >

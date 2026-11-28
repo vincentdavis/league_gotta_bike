@@ -20,28 +20,28 @@ class OrganizationBaseForm(forms.ModelForm):
         ]
         widgets = {
             'name': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'Enter organization name'
             }),
             'description': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 4,
                 'placeholder': 'Describe your organization'
             }),
             'contact_email': forms.EmailInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'contact@example.com'
             }),
             'contact_phone': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': '+1 (555) 123-4567'
             }),
             'website_url': forms.URLInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'https://example.com'
             }),
             'logo': forms.FileInput(attrs={
-                'class': 'file-input file-input-bordered w-full',
+                'class': 'file-input w-full',
                 'accept': 'image/*'
             }),
             'enable_member_chat': forms.CheckboxInput(attrs={
@@ -75,7 +75,7 @@ class LeagueCreateForm(OrganizationBaseForm):
         required=False,
         max_length=200,
         widget=forms.TextInput(attrs={
-            'class': 'input input-bordered w-full',
+            'class': 'input w-full',
             'maxlength': '200',
             'placeholder': 'Brief description for card display (200 characters max)'
         }),
@@ -86,7 +86,7 @@ class LeagueCreateForm(OrganizationBaseForm):
         required=False,
         max_length=200,
         widget=forms.TextInput(attrs={
-            'class': 'input input-bordered w-full',
+            'class': 'input w-full',
             'placeholder': 'e.g., USA Cycling, UCI'
         }),
         label='Sanctioning Body',
@@ -96,7 +96,7 @@ class LeagueCreateForm(OrganizationBaseForm):
         required=False,
         max_length=100,
         widget=forms.TextInput(attrs={
-            'class': 'input input-bordered w-full',
+            'class': 'input w-full',
             'placeholder': 'e.g., Colorado, Pacific Northwest'
         }),
         label='Region',
@@ -105,7 +105,7 @@ class LeagueCreateForm(OrganizationBaseForm):
     banner = forms.ImageField(
         required=False,
         widget=forms.FileInput(attrs={
-            'class': 'file-input file-input-bordered w-full',
+            'class': 'file-input w-full',
             'accept': 'image/*'
         }),
         label='Banner Image',
@@ -114,7 +114,7 @@ class LeagueCreateForm(OrganizationBaseForm):
     membership_requirements = forms.CharField(
         required=False,
         widget=forms.Textarea(attrs={
-            'class': 'textarea textarea-bordered w-full',
+            'class': 'textarea w-full',
             'rows': 3,
             'placeholder': 'Requirements for joining this league'
         }),
@@ -153,7 +153,7 @@ class TeamCreateForm(OrganizationBaseForm):
         queryset=Organization.objects.leagues().active(),
         required=False,
         widget=forms.Select(attrs={
-            'class': 'select select-bordered w-full'
+            'class': 'select w-full'
         }),
         label='League (Optional)',
         help_text='Optionally select a league this team belongs to (teams can be standalone)'
@@ -164,7 +164,7 @@ class TeamCreateForm(OrganizationBaseForm):
         required=False,
         max_length=200,
         widget=forms.TextInput(attrs={
-            'class': 'input input-bordered w-full',
+            'class': 'input w-full',
             'maxlength': '200',
             'placeholder': 'Brief description for card display (200 characters max)'
         }),
@@ -174,7 +174,7 @@ class TeamCreateForm(OrganizationBaseForm):
     banner = forms.ImageField(
         required=False,
         widget=forms.FileInput(attrs={
-            'class': 'file-input file-input-bordered w-full',
+            'class': 'file-input w-full',
             'accept': 'image/*'
         }),
         label='Banner Image',
@@ -184,7 +184,7 @@ class TeamCreateForm(OrganizationBaseForm):
         required=False,
         choices=TeamProfile.TEAM_TYPES,
         widget=forms.Select(attrs={
-            'class': 'select select-bordered w-full'
+            'class': 'select w-full'
         }),
         label='Team Type'
     )
@@ -217,7 +217,7 @@ class SquadCreateForm(OrganizationBaseForm):
     parent = forms.ModelChoiceField(
         queryset=Organization.objects.teams().active(),
         widget=forms.Select(attrs={
-            'class': 'select select-bordered w-full'
+            'class': 'select w-full'
         }),
         label='Team',
         help_text='Select the team this squad belongs to'
@@ -248,7 +248,7 @@ class ClubCreateForm(OrganizationBaseForm):
     parent = forms.ModelChoiceField(
         queryset=Organization.objects.teams().active(),
         widget=forms.Select(attrs={
-            'class': 'select select-bordered w-full'
+            'class': 'select w-full'
         }),
         label='Team',
         help_text='Select the team this club belongs to'
@@ -310,24 +310,24 @@ class OrganizationEditForm(forms.ModelForm):
         ]
         widgets = {
             'name': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full'
+                'class': 'input w-full'
             }),
             'description': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 4
             }),
             'contact_email': forms.EmailInput(attrs={
-                'class': 'input input-bordered w-full'
+                'class': 'input w-full'
             }),
             'contact_phone': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full'
+                'class': 'input w-full'
             }),
             'website_url': forms.URLInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'https://example.com'
             }),
             'logo': forms.FileInput(attrs={
-                'class': 'file-input file-input-bordered w-full',
+                'class': 'file-input w-full',
                 'accept': 'image/*'
             }),
             'enable_member_chat': forms.CheckboxInput(attrs={
@@ -360,22 +360,22 @@ class LeagueProfileForm(forms.ModelForm):
         fields = ['short_description', 'sanctioning_body', 'region', 'banner', 'membership_requirements']
         widgets = {
             'short_description': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'maxlength': '200',
                 'placeholder': 'Brief description for card display (200 characters max)'
             }),
             'sanctioning_body': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full'
+                'class': 'input w-full'
             }),
             'region': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full'
+                'class': 'input w-full'
             }),
             'banner': forms.FileInput(attrs={
-                'class': 'file-input file-input-bordered w-full',
+                'class': 'file-input w-full',
                 'accept': 'image/*'
             }),
             'membership_requirements': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 3
             }),
         }
@@ -389,19 +389,19 @@ class TeamProfileForm(forms.ModelForm):
         fields = ['short_description', 'banner', 'team_type', 'discord_url']
         widgets = {
             'short_description': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'maxlength': '200',
                 'placeholder': 'Brief description for card display (200 characters max)'
             }),
             'banner': forms.FileInput(attrs={
-                'class': 'file-input file-input-bordered w-full',
+                'class': 'file-input w-full',
                 'accept': 'image/*'
             }),
             'team_type': forms.Select(attrs={
-                'class': 'select select-bordered w-full'
+                'class': 'select w-full'
             }),
             'discord_url': forms.URLInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'https://discord.gg/your-invite'
             }),
         }
@@ -436,28 +436,28 @@ class SeasonForm(forms.ModelForm):
         ]
         widgets = {
             'name': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'e.g., Fall 2024, Spring 2025'
             }),
             'description': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 3,
                 'placeholder': 'Describe this season'
             }),
             'start_date': forms.DateInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'date'
             }),
             'end_date': forms.DateInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'date'
             }),
             'registration_open_date': forms.DateInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'date'
             }),
             'registration_close_date': forms.DateInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'date'
             }),
             'is_published': forms.CheckboxInput(attrs={
@@ -467,18 +467,18 @@ class SeasonForm(forms.ModelForm):
                 'class': 'checkbox checkbox-primary'
             }),
             'default_membership_fee': forms.NumberInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'step': '0.01',
                 'min': '0',
                 'placeholder': '0.00'
             }),
             'max_members': forms.NumberInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'min': '1',
                 'placeholder': 'Leave blank for unlimited'
             }),
             'payment_instructions': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 4,
                 'placeholder': 'E.g., Mail check to: [address], or Venmo @username, or pay online at [url]'
             }),
@@ -541,18 +541,18 @@ class SocialMediaAccountForm(forms.ModelForm):
         fields = ['platform', 'username', 'profile_url', 'display_order', 'is_active']
         widgets = {
             'platform': forms.Select(attrs={
-                'class': 'select select-bordered w-full select-sm',
+                'class': 'select w-full select-sm',
             }),
             'username': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full input-sm',
+                'class': 'input w-full input-sm',
                 'placeholder': '@username or handle (optional for Strava)',
             }),
             'profile_url': forms.URLInput(attrs={
-                'class': 'input input-bordered w-full input-sm',
+                'class': 'input w-full input-sm',
                 'placeholder': 'https://...',
             }),
             'display_order': forms.NumberInput(attrs={
-                'class': 'input input-bordered w-20 input-sm',
+                'class': 'input w-20 input-sm',
                 'min': '0',
                 'value': '0',
             }),

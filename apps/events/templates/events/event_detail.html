@@ -17,10 +17,10 @@
         </div>
 
         <!-- Event Header -->
-        <div class="bg-white shadow rounded-lg p-6 mb-6">
+        <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
             <div class="flex items-start justify-between mb-4">
                 <div class="flex-1">
-                    <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ event.title }}</h1>
+                    <h1 class="text-3xl font-bold text-base-content mb-2">{{ event.title }}</h1>
 
                     <!-- Organization -->
                     <a href="{{ event.organization.get_absolute_url }}" class="text-primary hover:underline inline-flex items-center gap-1">
@@ -41,22 +41,22 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
                 <!-- Date -->
                 <div class="flex items-start gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-base-content/60 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                     <div>
-                        <p class="text-sm text-gray-500">Date</p>
+                        <p class="text-sm text-base-content/60">Date</p>
                         <p class="font-semibold">{{ event.start_datetime|date:"l, F j, Y" }}</p>
                     </div>
                 </div>
 
                 <!-- Time -->
                 <div class="flex items-start gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-base-content/60 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <div>
-                        <p class="text-sm text-gray-500">Time</p>
+                        <p class="text-sm text-base-content/60">Time</p>
                         <p class="font-semibold">{{ event.start_datetime|date:"g:i A" }} - {{ event.end_datetime|date:"g:i A" }}</p>
                     </div>
                 </div>
@@ -64,12 +64,12 @@
                 <!-- Location -->
                 {% if event.location %}
                 <div class="flex items-start gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-base-content/60 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                     <div>
-                        <p class="text-sm text-gray-500">Location</p>
+                        <p class="text-sm text-base-content/60">Location</p>
                         <p class="font-semibold">{{ event.location }}</p>
                         {% if event.location_url %}
                         <a href="{{ event.location_url }}" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline text-sm">
@@ -83,44 +83,44 @@
 
             <!-- Description -->
             {% if event.description %}
-            <div class="mt-6 pt-6 border-t border-gray-200">
+            <div class="mt-6 pt-6 border-t border-base-300">
                 <h3 class="font-semibold text-lg mb-2">Description</h3>
-                <p class="text-gray-700 whitespace-pre-line">{{ event.description }}</p>
+                <p class="text-base-content/80 whitespace-pre-line">{{ event.description }}</p>
             </div>
             {% endif %}
 
             <!-- Additional Details -->
-            <div class="mt-6 pt-6 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="mt-6 pt-6 border-t border-base-300 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {% if event.equipment_needed %}
                 <div>
                     <h4 class="font-semibold mb-1">Equipment Needed</h4>
-                    <p class="text-gray-700 text-sm whitespace-pre-line">{{ event.equipment_needed }}</p>
+                    <p class="text-base-content/80 text-sm whitespace-pre-line">{{ event.equipment_needed }}</p>
                 </div>
                 {% endif %}
 
                 {% if event.cost %}
                 <div>
                     <h4 class="font-semibold mb-1">Cost</h4>
-                    <p class="text-gray-700 text-sm">${{ event.cost }}</p>
+                    <p class="text-base-content/80 text-sm">${{ event.cost }}</p>
                 </div>
                 {% endif %}
 
                 {% if event.max_attendees %}
                 <div>
                     <h4 class="font-semibold mb-1">Capacity</h4>
-                    <p class="text-gray-700 text-sm">{{ attending_count }} / {{ event.max_attendees }} attendees</p>
+                    <p class="text-base-content/80 text-sm">{{ attending_count }} / {{ event.max_attendees }} attendees</p>
                 </div>
                 {% endif %}
             </div>
         </div>
 
         <!-- RSVP Section -->
-        <div class="bg-white shadow rounded-lg p-6 mb-6">
+        <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
             <h2 class="text-xl font-semibold mb-4">Your RSVP</h2>
 
             <!-- Current Status -->
             <div class="mb-4">
-                <p class="text-sm text-gray-600 mb-2">Current status:</p>
+                <p class="text-sm text-base-content/70 mb-2">Current status:</p>
                 <span class="badge badge-lg {% if user_rsvp_status == 'attending' %}badge-success{% elif user_rsvp_status == 'maybe' %}badge-warning{% elif user_rsvp_status == 'not_attending' %}badge-error{% else %}badge-ghost{% endif %}">
                     {% if user_rsvp_status == 'attending' %}Attending
                     {% elif user_rsvp_status == 'maybe' %}Maybe
@@ -130,7 +130,7 @@
             </div>
 
             <!-- RSVP Buttons -->
-            <form method="post" action="{% url 'events:event_rsvp' pk=event.pk %}" class="flex gap-3">
+            <form method="post" action="{% url 'events:event_rsvp' pk=event.pk %}" class="flex flex-wrap gap-3">
                 {% csrf_token %}
                 <button type="submit" name="status" value="attending" class="btn flex-1 {% if user_rsvp_status == 'attending' %}btn-success{% else %}btn-outline btn-success{% endif %}">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -154,22 +154,22 @@
         </div>
 
         <!-- Attendees List -->
-        <div class="bg-white shadow rounded-lg p-6">
+        <div class="bg-base-100 shadow rounded-lg p-6">
             <h2 class="text-xl font-semibold mb-4">Attendees</h2>
 
             <!-- Stats -->
             <div class="flex gap-4 mb-6">
                 <div class="flex items-center gap-2">
                     <span class="badge badge-success">{{ attending_count }}</span>
-                    <span class="text-sm text-gray-600">Attending</span>
+                    <span class="text-sm text-base-content/70">Attending</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="badge badge-warning">{{ maybe_count }}</span>
-                    <span class="text-sm text-gray-600">Maybe</span>
+                    <span class="text-sm text-base-content/70">Maybe</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="badge badge-error">{{ not_attending_count }}</span>
-                    <span class="text-sm text-gray-600">Not Attending</span>
+                    <span class="text-sm text-base-content/70">Not Attending</span>
                 </div>
             </div>
 
@@ -177,7 +177,7 @@
             {% if attendees %}
             <div class="space-y-2">
                 {% for attendee in attendees %}
-                <div class="flex items-center justify-between py-2 border-b border-gray-100">
+                <div class="flex items-center justify-between py-2 border-b border-base-200">
                     <span class="font-medium">{{ attendee.user.get_full_name|default:attendee.user.username }}</span>
                     <span class="badge badge-sm {% if attendee.status == 'attending' %}badge-success{% elif attendee.status == 'maybe' %}badge-warning{% elif attendee.status == 'not_attending' %}badge-error{% else %}badge-ghost{% endif %}">
                         {{ attendee.get_status_display }}
@@ -186,7 +186,7 @@
                 {% endfor %}
             </div>
             {% else %}
-            <p class="text-gray-500 text-center py-8">No RSVPs yet. Be the first to respond!</p>
+            <p class="text-base-content/60 text-center py-8">No RSVPs yet. Be the first to respond!</p>
             {% endif %}
         </div>
     </div>

@@ -9,12 +9,12 @@
     {% tailwind_css %}
 </head>
 
-<body class="bg-gray-50 text-black font-sans">
+<body class="bg-base-200 text-base-content font-sans">
     <div class="container mx-auto px-4 py-8 max-w-4xl">
         <!-- Header -->
         <div class="mb-6">
             <h1 class="text-4xl font-bold mb-2">{{ page_title }}</h1>
-            <p class="text-gray-600">Real-time chat powered by Django Channels</p>
+            <p class="text-base-content/70">Real-time chat powered by Django Channels</p>
         </div>
 
         <!-- Chat Container -->
@@ -31,7 +31,7 @@
                         <input
                             type="text"
                             id="chat-message-input"
-                            class="input input-bordered flex-1"
+                            class="input flex-1"
                             placeholder="Type your message..."
                             autocomplete="off"
                         >
@@ -41,7 +41,7 @@
                     </div>
                     <div id="connection-status" class="mt-2 text-sm">
                         <span class="loading loading-spinner loading-xs"></span>
-                        <span class="text-gray-500">Connecting...</span>
+                        <span class="text-base-content/60">Connecting...</span>
                     </div>
                 </div>
             </div>

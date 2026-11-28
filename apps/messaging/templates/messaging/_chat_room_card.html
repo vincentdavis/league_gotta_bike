@@ -2,11 +2,11 @@
 {# Chat room card component for home page #}
 {# Parameters: room (required) #}
 
-<a href="{{ room.get_absolute_url }}" class="bg-white shadow rounded-lg hover:shadow-lg transition-all duration-300 p-4 block border border-transparent hover:border-primary">
+<a href="{{ room.get_absolute_url }}" class="bg-base-100 shadow rounded-lg hover:shadow-lg transition-all duration-300 p-4 block border border-transparent hover:border-primary">
     <div class="flex items-start justify-between">
         <div class="flex-1 min-w-0">
             <!-- Room name (includes organization name for org rooms) -->
-            <h3 class="text-lg font-semibold text-gray-900 truncate">
+            <h3 class="text-lg font-semibold text-base-content truncate">
                 {{ room.display_name }}
             </h3>
 
@@ -19,7 +19,7 @@
 
             <!-- Last message time -->
             {% if room.last_message_time %}
-            <p class="text-xs text-gray-400 mt-2">
+            <p class="text-xs text-base-content/50 mt-2">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
