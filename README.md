@@ -30,7 +30,7 @@ Thank you for helping make League Gotta Bike better for everyone!
 
 ## Tech Stack
 
-- **Backend**: Django 6.0+ (Python 3.14+)
+- **Backend**: Django 6.1+ (Python 3.15+)
 - **ASGI Server**: Daphne (Django Channels)
 - **Frontend**: Tailwind CSS v4 + DaisyUI + HTMX
 - **Database**: SQLite (development) / PostgreSQL (production)
@@ -48,7 +48,7 @@ Thank you for helping make League Gotta Bike better for everyone!
 
 ## Prerequisites
 
-- Python 3.14+
+- Python 3.15+
 - Node.js (for Tailwind CSS)
 - PostgreSQL (for production)
 

@@ -1091,7 +1091,7 @@ user@example.com,John,Doe,johndoe,member,active,2025-01-01,athlete
 
 ### Technology Stack
 
-- **Backend**: Django 6.0+ (Python 3.14+)
+- **Backend**: Django 6.1+ (Python 3.15+)
 - **ASGI Server**: Daphne (via Django Channels)
 - **Frontend**: Tailwind CSS v4 + DaisyUI + HTMX
 - **API**: django-ninja (OpenAPI/Swagger auto-docs)
