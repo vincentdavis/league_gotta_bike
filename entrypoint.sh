@@ -5,16 +5,25 @@ set -e
 
 # Run Django migrations.
 echo "Running migrations..."
-uv run manage.py migrate
+uv run manage.py migrate --noinput
 
-# EnsureSuperuser
-echo "Ensuring Superuser..."
-uv run manage.py ensure_superuser
+# Create or update the superuser from DJANGO_SUPERUSER_* (skips quietly if they are unset).
+# Non-fatal: a superuser problem must never keep the web server from starting.
+echo "Ensuring superuser..."
+uv run manage.py ensure_superuser || echo "warning: ensure_superuser failed"
 
-# Start the db_worker in the background
-echo "Starting db_worker..."
+# Start the background task worker.
+echo "Starting background task worker..."
 uv run manage.py db_worker &
 
-# Start the server with Daphne (ASGI server for WebSocket support)
-echo "Starting Daphne server..."
-uv run daphne -b 0.0.0.0 -p "${PORT:-8000}" league_gotta_bike.asgi:application
+# Start the server with Daphne (ASGI, for WebSocket support).
+# Bind :: rather than 0.0.0.0. Railway's private network is IPv6-only, so a service
+# listening on 0.0.0.0 is unreachable at its *.railway.internal name. On Linux a ::
+# socket is dual-stack, so IPv4 traffic from the public edge is still accepted.
+# Falls back to 0.0.0.0 where the kernel has no IPv6 (Daphne would otherwise exit).
+if [ -z "$BIND_HOST" ]; then
+  if [ -f /proc/net/if_inet6 ]; then BIND_HOST="::"; else BIND_HOST="0.0.0.0"; fi
+fi
+# exec makes Daphne PID 1, so it receives Railway's SIGTERM and shuts down cleanly.
+echo "Starting Daphne server on ${BIND_HOST} port ${PORT:-8000}..."
+exec uv run daphne -b "$BIND_HOST" -p "${PORT:-8000}" --proxy-headers league_gotta_bike.asgi:application
