@@ -23,7 +23,7 @@ class TokenTypeTestCase(TestCase):
         self.user = User.objects.create_user(
             username="rider",
             email="rider@example.com",
-            password="pw-12345-long",  # noqa: S106
+            password="pw-12345-long",  # ruff: ignore[hardcoded-password-func-arg]
             first_name="Road",
             last_name="Rider",
         )
