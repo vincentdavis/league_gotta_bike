@@ -65,12 +65,12 @@
             {% if user_membership.permission_level == 'owner' or user_membership.permission_level == 'admin' or user_membership.permission_level == 'manager' %}
                 <div class="divider"></div>
                 <div class="flex flex-wrap gap-2">
-                    <a href="{% url 'membership:role_update' membership_id=membership.id %}" class="btn btn-outline btn-sm">Change permission level</a>
+                    {% if can_change_level %}
+                        <a href="{% url 'membership:role_update' membership_id=membership.id %}" class="btn btn-outline btn-sm">Change permission level</a>
+                    {% endif %}
                     <a href="{% url 'membership:member_roles' slug=organization.slug membership_id=membership.id %}" class="btn btn-outline btn-sm">Manage roles</a>
-                    {% if user_membership.permission_level == 'owner' or user_membership.permission_level == 'admin' %}
-                        {% if membership.user != request.user %}
-                            <a href="{% url 'membership:member_remove' membership_id=membership.id %}" class="btn btn-outline btn-error btn-sm">Remove from {{ organization.name }}</a>
-                        {% endif %}
+                    {% if can_remove %}
+                        <a href="{% url 'membership:member_remove' membership_id=membership.id %}" class="btn btn-outline btn-error btn-sm">Remove from {{ organization.name }}</a>
                     {% endif %}
                 </div>
             {% endif %}

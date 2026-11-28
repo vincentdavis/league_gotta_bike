@@ -37,8 +37,11 @@ from .models import Organization
 from .permissions import (
     OrgAdminRequiredMixin,
     OrgOwnerRequiredMixin,
+    assignable_levels,
+    can_change_permission_level,
     can_create_sub_organization,
     can_manage_members,
+    can_remove_member,
     get_user_membership,
     is_org_admin,
 )
@@ -1139,10 +1142,119 @@ def export_members_csv(request, slug):
     return response
 
 
+CSV_IMPORT_MAX_BYTES = 1024 * 1024  # 1 MB
+
+CSV_PERMISSION_MAP = {
+    'owner': Membership.OWNER,
+    'admin': Membership.ADMIN,
+    'administrator': Membership.ADMIN,
+    'manager': Membership.MANAGER,
+    'member': Membership.MEMBER,
+}
+
+CSV_STATUS_MAP = {
+    'active': Membership.ACTIVE,
+    'inactive': Membership.INACTIVE,
+    'prospect': Membership.PROSPECT,
+}
+
+
+class CSVRowError(Exception):
+    """A CSV row that can't be imported; the message is shown to the importer."""
+
+
+def _unique_username(base):
+    """Return ``base`` (or a numbered variant) that no existing user has."""
+    base = (base or 'member')[:140]
+    candidate = base
+    n = 2
+    while User.objects.filter(username__iexact=candidate).exists():
+        candidate = f"{base}{n}"
+        n += 1
+    return candidate
+
+
+def _import_member_row(row, organization, actor_membership, allowed_levels):
+    """Create or update one member from a CSV row.
+
+    Existing accounts are only linked, never edited: an organization's managers must not
+    be able to change the profile of a user who belongs to other organizations too.
+
+    Returns:
+        bool: True if a membership was created, False if an existing one was updated.
+
+    Raises:
+        CSVRowError: The row is invalid or asks for something the importer can't do.
+    """
+    email = (row.get('email') or '').strip()
+    if not email:
+        raise CSVRowError("Email is required")
+
+    level_key = (row.get('permission_level') or 'member').strip().lower()
+    permission_level = CSV_PERMISSION_MAP.get(level_key)
+    if permission_level is None:
+        raise CSVRowError(f"Unknown permission level '{level_key}'")
+    if permission_level not in allowed_levels:
+        raise CSVRowError(
+            f"You can't grant the {dict(Membership.PERMISSION_LEVEL_CHOICES)[permission_level]} level"
+        )
+
+    status_key = (row.get('status') or 'active').strip().lower()
+    status = CSV_STATUS_MAP.get(status_key)
+    if status is None:
+        raise CSVRowError(f"Unknown status '{status_key}'")
+
+    matches = list(User.objects.filter(email__iexact=email)[:2])
+    if len(matches) > 1:
+        raise CSVRowError(f"{email} matches more than one account; add this member by username instead")
+
+    if matches:
+        user = matches[0]
+    else:
+        first_name = (row.get('first_name') or '').strip()
+        last_name = (row.get('last_name') or '').strip()
+        if not first_name or not last_name:
+            raise CSVRowError("first_name and last_name are required for a new account")
+        username = (row.get('username') or '').strip() or email.split('@')[0]
+        user = User(
+            username=_unique_username(username),
+            email=email,
+            first_name=first_name,
+            last_name=last_name,
+        )
+        user.set_unusable_password()
+        user.save()
+
+    membership = Membership.objects.filter(user=user, organization=organization).first()
+    if membership is None:
+        Membership.objects.create(
+            user=user, organization=organization, permission_level=permission_level, status=status
+        )
+        return True
+
+    if membership.permission_level == permission_level and membership.status == status:
+        return False
+    # Changing an existing membership needs the same rights as removing it (Owners, or
+    # someone ranked above that member); changing its level also needs level rights.
+    if not can_remove_member(actor_membership, membership):
+        raise CSVRowError(f"You can't change the membership of {email}")
+    if membership.permission_level != permission_level and not can_change_permission_level(
+        actor_membership, membership
+    ):
+        raise CSVRowError(f"You can't change the permission level of {email}")
+    membership.permission_level = permission_level
+    membership.status = status
+    membership.save()
+    return False
+
+
 @login_required
-@transaction.atomic
 def import_members_csv(request, slug):
-    """Import organization members from CSV file"""
+    """Import organization members from a CSV file.
+
+    Each row is saved on its own (a bad row is reported and skipped, it doesn't undo the
+    others). Rows can only grant levels the importer could grant by hand.
+    """
     organization = get_object_or_404(Organization, slug=slug)
 
     # Check permissions (owner, admin, or manager)
@@ -1159,115 +1271,71 @@ def import_members_csv(request, slug):
         messages.error(request, "No file uploaded.")
         return redirect(organization.get_absolute_url())
 
-    if not csv_file.name.endswith('.csv'):
+    if not csv_file.name.lower().endswith('.csv'):
         messages.error(request, "File must be a CSV.")
         return redirect(organization.get_absolute_url())
 
+    if csv_file.size > CSV_IMPORT_MAX_BYTES:
+        messages.error(request, "CSV file is too large (1 MB maximum).")
+        return redirect(organization.get_absolute_url())
+
+    allowed_levels = assignable_levels(user_membership)
+
     try:
-        # Read CSV file
-        decoded_file = csv_file.read().decode('utf-8')
-        io_string = StringIO(decoded_file)
-        reader = csv.DictReader(io_string)
+        decoded_file = csv_file.read().decode('utf-8-sig')
+    except UnicodeDecodeError:
+        messages.error(request, "CSV file must be UTF-8 encoded.")
+        return redirect(organization.get_absolute_url())
 
-        added_count = 0
-        updated_count = 0
-        error_count = 0
-        errors = []
+    reader = csv.DictReader(StringIO(decoded_file))
 
-        for row_num, row in enumerate(reader, start=2):  # Start at 2 (accounting for header)
-            try:
-                email = row.get('email', '').strip()
-                if not email:
-                    errors.append(f"Row {row_num}: Email is required")
-                    error_count += 1
-                    continue
+    added_count = 0
+    updated_count = 0
+    errors = []
 
-                # Get or create user
-                user, user_created = User.objects.get_or_create(
-                    email=email,
-                    defaults={
-                        'username': email.split('@')[0],  # Use email prefix as username
-                        'first_name': row.get('first_name', '').strip(),
-                        'last_name': row.get('last_name', '').strip(),
-                    }
-                )
+    for row_num, row in enumerate(reader, start=2):  # Start at 2 (accounting for header)
+        try:
+            # A savepoint per row: a failure (including a database error) rolls back only
+            # this row and leaves the connection usable for the next one.
+            with transaction.atomic():
+                created = _import_member_row(row, organization, user_membership, allowed_levels)
+        except CSVRowError as e:
+            errors.append(f"Row {row_num}: {e}")
+            continue
+        except Exception as e:
+            logfire.warn(
+                "CSV import row failed",
+                organization_id=organization.id,
+                row=row_num,
+                error=str(e),
+            )
+            errors.append(f"Row {row_num}: could not be imported ({e.__class__.__name__})")
+            continue
+        if created:
+            added_count += 1
+        else:
+            updated_count += 1
 
-                # Update user info if provided and user already exists
-                if not user_created:
-                    if row.get('first_name'):
-                        user.first_name = row.get('first_name', '').strip()
-                    if row.get('last_name'):
-                        user.last_name = row.get('last_name', '').strip()
-                    user.save()
+    # Show success/error messages
+    if added_count > 0:
+        messages.success(request, f"Successfully added {added_count} new member(s).")
+    if updated_count > 0:
+        messages.success(request, f"Updated or confirmed {updated_count} existing member(s).")
+    if errors:
+        messages.warning(request, f"Failed to import {len(errors)} row(s). See details below.")
+        for error in errors[:10]:  # Show first 10 errors
+            messages.error(request, error)
+        if len(errors) > 10:
+            messages.error(request, f"...and {len(errors) - 10} more errors.")
 
-                # Get permission level (default: member)
-                permission_level = row.get('permission_level', 'member').lower().strip()
-                permission_map = {
-                    'owner': Membership.OWNER,
-                    'admin': Membership.ADMIN,
-                    'manager': Membership.MANAGER,
-                    'member': Membership.MEMBER,
-                }
-                permission_level = permission_map.get(permission_level, Membership.MEMBER)
-
-                # Get status (default: active)
-                status = row.get('status', 'active').lower().strip()
-                status_map = {
-                    'active': Membership.ACTIVE,
-                    'inactive': Membership.INACTIVE,
-                    'prospect': Membership.PROSPECT,
-                }
-                status = status_map.get(status, Membership.ACTIVE)
-
-                # Create or update membership
-                membership, created = Membership.objects.update_or_create(
-                    user=user,
-                    organization=organization,
-                    defaults={
-                        'permission_level': permission_level,
-                        'status': status,
-                    }
-                )
-
-                if created:
-                    added_count += 1
-                else:
-                    updated_count += 1
-
-            except Exception as e:
-                errors.append(f"Row {row_num}: {e!s}")
-                error_count += 1
-
-        # Show success/error messages
-        if added_count > 0:
-            messages.success(request, f"Successfully added {added_count} new member(s).")
-        if updated_count > 0:
-            messages.success(request, f"Successfully updated {updated_count} existing member(s).")
-        if error_count > 0:
-            messages.warning(request, f"Failed to import {error_count} row(s). See details below.")
-            for error in errors[:10]:  # Show first 10 errors
-                messages.error(request, error)
-            if len(errors) > 10:
-                messages.error(request, f"...and {len(errors) - 10} more errors.")
-
-        logfire.info(
-            "Members imported from CSV",
-            organization_id=organization.id,
-            organization_name=organization.name,
-            user_id=request.user.id,
-            added=added_count,
-            updated=updated_count,
-            errors=error_count
-        )
-
-    except Exception as e:
-        messages.error(request, f"Error processing CSV file: {e!s}")
-        logfire.error(
-            "CSV import failed",
-            organization_id=organization.id,
-            error=str(e),
-            exc_info=True
-        )
+    logfire.info(
+        "Members imported from CSV",
+        organization_id=organization.id,
+        user_id=request.user.id,
+        added=added_count,
+        updated=updated_count,
+        errors=len(errors),
+    )
 
     return redirect(organization.get_absolute_url())
 
