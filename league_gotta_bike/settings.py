@@ -350,6 +350,7 @@ ACCOUNT_SIGNUP_FIELDS = [
 # Email verification settings
 ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True  # Enable code-based email verification (required for passkey signup)
 ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True  # Auto-login after email confirmation
+ACCOUNT_EMAIL_VERIFICATION_SUPPORTS_RESEND = 5  # Max "Resend code" requests per pending verification
 
 # User fields configuration
 ACCOUNT_USER_MODEL_USERNAME_FIELD = "username"
