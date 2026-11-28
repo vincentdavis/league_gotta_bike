@@ -1,6 +1,6 @@
 # Railway config-as-code. Applies to every service deployed from this code (the DEV
-# service on push to `dev`, and PRODUCTION on `railway up`) and overrides the builder
-# chosen in the dashboard.
+# service on push to `dev`, and PRODUCTION on push to `production`) and overrides the
+# builder chosen in the dashboard.
 [build]
 builder = "DOCKERFILE"
 dockerfilePath = "Dockerfile"
@@ -8,5 +8,9 @@ dockerfilePath = "Dockerfile"
 [deploy]
 # No startCommand: the image's CMD (entrypoint.sh) runs migrations, the task worker
 # and Daphne.
+# Railway only switches traffic to a new deploy once /healthz returns 200
+# (league_gotta_bike/health.py), so a broken build never replaces a working one.
+healthcheckPath = "/healthz"
+healthcheckTimeout = 300
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 5
