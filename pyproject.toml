@@ -45,3 +45,9 @@ dev = [
     "honcho>=2.0.0",
     "logfire-mcp>=0.9.0",
 ]
+
+[tool.uv]
+# autobahn (a daphne dependency) ships no prebuilt wheels for Python 3.15, so uv builds it
+# from source. Skip its optional NVX C extension so the build needs no C compiler
+# (Alpine Docker image, Railway/Railpack, local machines). NVX only speeds up WebSocket masking.
+extra-build-variables = { autobahn = { AUTOBAHN_USE_NVX = "0" } }

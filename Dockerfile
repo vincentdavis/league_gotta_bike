@@ -1,10 +1,6 @@
 FROM ghcr.io/astral-sh/uv:python3.15-alpine
 
 # Install Node.js and npm for Tailwind CSS build
-# autobahn (daphne dependency) has no prebuilt wheels for Python 3.15, so it is built
-# from source; skip its optional NVX C extension so no compiler is needed in the image.
-ENV AUTOBAHN_USE_NVX=0
-
 RUN apk add --no-cache nodejs npm
 
 # Create and change to the app directory.
