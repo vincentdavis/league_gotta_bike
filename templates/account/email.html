@@ -10,13 +10,6 @@
             <div class="card-body">
                 <h2 class="card-title text-3xl font-bold mb-6">Email Addresses</h2>
 
-                {% if messages %}
-                    {% for message in messages %}
-                        <div role="alert" class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% elif message.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %} mb-4">
-                            <span>{{ message }}</span>
-                        </div>
-                    {% endfor %}
-                {% endif %}
 
                 {% if user.emailaddress_set.all %}
                     <div class="overflow-x-auto">

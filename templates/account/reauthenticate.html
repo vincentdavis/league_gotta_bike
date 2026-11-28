@@ -16,13 +16,6 @@
                     <p class="text-base-content/70 mt-2">Please re-enter your password to continue.</p>
                 </div>
 
-                {% if messages %}
-                    {% for message in messages %}
-                        <div role="alert" class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %} mb-4">
-                            <span>{{ message }}</span>
-                        </div>
-                    {% endfor %}
-                {% endif %}
 
                 <form method="post" class="space-y-4">
                     {% csrf_token %}

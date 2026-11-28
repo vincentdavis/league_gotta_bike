@@ -11,15 +11,6 @@
             <p class="text-gray-500 mt-2">Manage your personal information and view your organizations</p>
         </div>
 
-        <!-- Messages -->
-        {% if messages %}
-            {% for message in messages %}
-                <div role="alert" class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-error{% elif message.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %} mb-4">
-                    <span>{{ message }}</span>
-                </div>
-            {% endfor %}
-        {% endif %}
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Profile Information Card -->
             <div class="lg:col-span-2">
