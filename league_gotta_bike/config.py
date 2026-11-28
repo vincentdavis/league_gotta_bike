@@ -31,6 +31,13 @@ class Settings(BaseSettings):
     INTERNAL_IPS: str = "127.0.0.1"
     CSRF_TRUSTED_ORIGINS: str = ""
 
+    # HTTPS hardening, applied only when DEBUG is False (see settings.py)
+    SECURE_SSL_REDIRECT: bool = True  # Redirect http:// to https:// (/healthz is exempt)
+    # HSTS max-age in seconds. Starts at 1 hour; raise to 1 week, then 1 year once HTTPS is confirmed.
+    SECURE_HSTS_SECONDS: int = 3600
+    SECURE_HSTS_INCLUDE_SUBDOMAINS: bool = False
+    SECURE_HSTS_PRELOAD: bool = False  # Hard to undo: only enable after a long max-age has run cleanly
+
     # Email Configuration
     DEFAULT_FROM_EMAIL: str = "noreply@signup.gotta.bike"
     RESEND_API_KEY: str = ""

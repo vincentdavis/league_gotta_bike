@@ -10,6 +10,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 import importlib.util
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -54,6 +55,24 @@ ALLOWED_HOSTS = env_settings.ALLOWED_HOSTS
 CSRF_TRUSTED_ORIGINS = env_settings.CSRF_TRUSTED_ORIGINS
 
 INTERNAL_IPS = env_settings.INTERNAL_IPS
+
+# HTTPS hardening for production (DEBUG=False). Railway terminates TLS at its edge and
+# forwards plain HTTP with X-Forwarded-Proto, so trust that header to know the request was
+# HTTPS. Only safe because the app is reachable solely through Railway's proxy, which sets it.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    # The test client speaks plain HTTP, so the redirect is off under `manage.py test` / pytest
+    # (tests that cover it turn it back on with override_settings).
+    _RUNNING_TESTS = sys.argv[1:2] == ["test"] or "pytest" in sys.modules
+    SECURE_SSL_REDIRECT = env_settings.SECURE_SSL_REDIRECT and not _RUNNING_TESTS
+    # Railway's healthcheck calls /healthz over plain HTTP. HealthCheckMiddleware answers it
+    # before SecurityMiddleware runs, and this exemption keeps it safe if the order changes.
+    SECURE_REDIRECT_EXEMPT = [r"^healthz/?$"]
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = env_settings.SECURE_HSTS_SECONDS
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_settings.SECURE_HSTS_INCLUDE_SUBDOMAINS
+    SECURE_HSTS_PRELOAD = env_settings.SECURE_HSTS_PRELOAD
 
 # Application definition
 TAILWIND_APP_NAME = "theme"

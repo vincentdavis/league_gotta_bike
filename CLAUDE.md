@@ -156,6 +156,13 @@ Configuration is managed via `.env` file (see `.env.example` for template). All 
 - `DJANGO_PORT`: Development server port (default: 8002)
 - `DATABASE_URL`: Database connection string (default: `sqlite:///db.sqlite3`)
 
+**HTTPS (applied only when `DEBUG=False`):**
+- Production trusts `X-Forwarded-Proto` from Railway's proxy (`SECURE_PROXY_SSL_HEADER`), sets secure session/CSRF cookies, redirects HTTP to HTTPS (`/healthz` is exempt for Railway's plain-HTTP healthcheck) and sends HSTS
+- `SECURE_SSL_REDIRECT`: Redirect HTTP to HTTPS (default: True)
+- `SECURE_HSTS_SECONDS`: HSTS max-age (default: 3600; raise to 604800, then 31536000 once HTTPS is confirmed)
+- `SECURE_HSTS_INCLUDE_SUBDOMAINS`, `SECURE_HSTS_PRELOAD`: default False. Preload is hard to undo; only enable after a long max-age has run cleanly
+- With `DEBUG=False`, a system check (`league_gotta_bike/checks.py`) makes `migrate`, and so the deploy, fail if `SECRET_KEY` is unset, short, or the insecure default
+
 **Email:**
 - `RESEND_API_KEY`: Resend API key for email delivery
 - `DEFAULT_FROM_EMAIL`: Default sender email address (default: `noreply@signup.gotta.bike`)
