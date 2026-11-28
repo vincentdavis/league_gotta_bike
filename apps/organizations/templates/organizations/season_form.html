@@ -7,8 +7,8 @@
 <div class="px-4 sm:px-0">
     <!-- Header -->
     <div class="mb-6">
-        <h1 class="text-3xl font-bold text-gray-900">{% if form.instance.pk %}Edit Season{% else %}Create Season{% endif %}</h1>
-        <p class="text-gray-600 mt-1">{{ organization.name }}</p>
+        <h1 class="text-3xl font-bold text-base-content">{% if form.instance.pk %}Edit Season{% else %}Create Season{% endif %}</h1>
+        <p class="text-base-content/70 mt-1">{{ organization.name }}</p>
     </div>
 
     <!-- Warning for editing active season with members -->
@@ -43,40 +43,40 @@
         {% endif %}
 
         <!-- Season Information -->
-        <div class="card bg-white shadow">
+        <div class="card bg-base-100 shadow">
             <div class="card-body">
                 <h2 class="card-title text-xl mb-4">Season Information</h2>
 
-                <div class="form-control w-full">
-                    <label class="label" for="{{ form.name.id_for_label }}">
-                        <span class="label-text font-semibold">{{ form.name.label }}</span>
+                <div class="fieldset w-full">
+                    <label class="fieldset-label" for="{{ form.name.id_for_label }}">
+                        <span class="text-sm text-base-content font-semibold">{{ form.name.label }}</span>
                     </label>
                     {{ form.name }}
                     {% if form.name.help_text %}
-                    <label class="label">
-                        <span class="label-text-alt text-gray-500">{{ form.name.help_text }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-base-content/60">{{ form.name.help_text }}</span>
                     </label>
                     {% endif %}
                     {% if form.name.errors %}
-                    <label class="label">
-                        <span class="label-text-alt text-error">{{ form.name.errors.0 }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-error">{{ form.name.errors.0 }}</span>
                     </label>
                     {% endif %}
                 </div>
 
-                <div class="form-control w-full">
-                    <label class="label" for="{{ form.description.id_for_label }}">
-                        <span class="label-text font-semibold">{{ form.description.label }}</span>
+                <div class="fieldset w-full">
+                    <label class="fieldset-label" for="{{ form.description.id_for_label }}">
+                        <span class="text-sm text-base-content font-semibold">{{ form.description.label }}</span>
                     </label>
                     {{ form.description }}
                     {% if form.description.help_text %}
-                    <label class="label">
-                        <span class="label-text-alt text-gray-500">{{ form.description.help_text }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-base-content/60">{{ form.description.help_text }}</span>
                     </label>
                     {% endif %}
                     {% if form.description.errors %}
-                    <label class="label">
-                        <span class="label-text-alt text-error">{{ form.description.errors.0 }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-error">{{ form.description.errors.0 }}</span>
                     </label>
                     {% endif %}
                 </div>
@@ -84,41 +84,41 @@
         </div>
 
         <!-- Season Dates -->
-        <div class="card bg-white shadow">
+        <div class="card bg-base-100 shadow">
             <div class="card-body">
                 <h2 class="card-title text-xl mb-4">Season Dates</h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="form-control w-full">
-                        <label class="label" for="{{ form.start_date.id_for_label }}">
-                            <span class="label-text font-semibold">{{ form.start_date.label }}</span>
+                    <div class="fieldset w-full">
+                        <label class="fieldset-label" for="{{ form.start_date.id_for_label }}">
+                            <span class="text-sm text-base-content font-semibold">{{ form.start_date.label }}</span>
                         </label>
                         {{ form.start_date }}
                         {% if form.start_date.help_text %}
-                        <label class="label">
-                            <span class="label-text-alt text-gray-500">{{ form.start_date.help_text }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-base-content/60">{{ form.start_date.help_text }}</span>
                         </label>
                         {% endif %}
                         {% if form.start_date.errors %}
-                        <label class="label">
-                            <span class="label-text-alt text-error">{{ form.start_date.errors.0 }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-error">{{ form.start_date.errors.0 }}</span>
                         </label>
                         {% endif %}
                     </div>
 
-                    <div class="form-control w-full">
-                        <label class="label" for="{{ form.end_date.id_for_label }}">
-                            <span class="label-text font-semibold">{{ form.end_date.label }}</span>
+                    <div class="fieldset w-full">
+                        <label class="fieldset-label" for="{{ form.end_date.id_for_label }}">
+                            <span class="text-sm text-base-content font-semibold">{{ form.end_date.label }}</span>
                         </label>
                         {{ form.end_date }}
                         {% if form.end_date.help_text %}
-                        <label class="label">
-                            <span class="label-text-alt text-gray-500">{{ form.end_date.help_text }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-base-content/60">{{ form.end_date.help_text }}</span>
                         </label>
                         {% endif %}
                         {% if form.end_date.errors %}
-                        <label class="label">
-                            <span class="label-text-alt text-error">{{ form.end_date.errors.0 }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-error">{{ form.end_date.errors.0 }}</span>
                         </label>
                         {% endif %}
                     </div>
@@ -127,41 +127,41 @@
         </div>
 
         <!-- Registration Window -->
-        <div class="card bg-white shadow">
+        <div class="card bg-base-100 shadow">
             <div class="card-body">
                 <h2 class="card-title text-xl mb-4">Registration Window</h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="form-control w-full">
-                        <label class="label" for="{{ form.registration_open_date.id_for_label }}">
-                            <span class="label-text font-semibold">{{ form.registration_open_date.label }}</span>
+                    <div class="fieldset w-full">
+                        <label class="fieldset-label" for="{{ form.registration_open_date.id_for_label }}">
+                            <span class="text-sm text-base-content font-semibold">{{ form.registration_open_date.label }}</span>
                         </label>
                         {{ form.registration_open_date }}
                         {% if form.registration_open_date.help_text %}
-                        <label class="label">
-                            <span class="label-text-alt text-gray-500">{{ form.registration_open_date.help_text }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-base-content/60">{{ form.registration_open_date.help_text }}</span>
                         </label>
                         {% endif %}
                         {% if form.registration_open_date.errors %}
-                        <label class="label">
-                            <span class="label-text-alt text-error">{{ form.registration_open_date.errors.0 }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-error">{{ form.registration_open_date.errors.0 }}</span>
                         </label>
                         {% endif %}
                     </div>
 
-                    <div class="form-control w-full">
-                        <label class="label" for="{{ form.registration_close_date.id_for_label }}">
-                            <span class="label-text font-semibold">{{ form.registration_close_date.label }}</span>
+                    <div class="fieldset w-full">
+                        <label class="fieldset-label" for="{{ form.registration_close_date.id_for_label }}">
+                            <span class="text-sm text-base-content font-semibold">{{ form.registration_close_date.label }}</span>
                         </label>
                         {{ form.registration_close_date }}
                         {% if form.registration_close_date.help_text %}
-                        <label class="label">
-                            <span class="label-text-alt text-gray-500">{{ form.registration_close_date.help_text }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-base-content/60">{{ form.registration_close_date.help_text }}</span>
                         </label>
                         {% endif %}
                         {% if form.registration_close_date.errors %}
-                        <label class="label">
-                            <span class="label-text-alt text-error">{{ form.registration_close_date.errors.0 }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-error">{{ form.registration_close_date.errors.0 }}</span>
                         </label>
                         {% endif %}
                     </div>
@@ -170,40 +170,40 @@
         </div>
 
         <!-- Settings -->
-        <div class="card bg-white shadow">
+        <div class="card bg-base-100 shadow">
             <div class="card-body">
                 <h2 class="card-title text-xl mb-4">Settings</h2>
 
-                <div class="form-control mb-4">
-                    <label class="label cursor-pointer justify-start gap-4">
+                <div class="fieldset mb-4">
+                    <label class="fieldset-label cursor-pointer justify-start gap-4">
                         {{ form.is_published }}
                         <div>
-                            <span class="label-text font-semibold">{{ form.is_published.label }}</span>
+                            <span class="text-sm text-base-content font-semibold">{{ form.is_published.label }}</span>
                             {% if form.is_published.help_text %}
-                            <p class="text-sm text-gray-500 mt-1">{{ form.is_published.help_text }}</p>
+                            <p class="text-sm text-base-content/60 mt-1">{{ form.is_published.help_text }}</p>
                             {% endif %}
                         </div>
                     </label>
                     {% if form.is_published.errors %}
-                    <label class="label">
-                        <span class="label-text-alt text-error">{{ form.is_published.errors.0 }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-error">{{ form.is_published.errors.0 }}</span>
                     </label>
                     {% endif %}
                 </div>
 
-                <div class="form-control">
-                    <label class="label cursor-pointer justify-start gap-4">
+                <div class="fieldset">
+                    <label class="fieldset-label cursor-pointer justify-start gap-4">
                         {{ form.auto_approve_registration }}
                         <div>
-                            <span class="label-text font-semibold">{{ form.auto_approve_registration.label }}</span>
+                            <span class="text-sm text-base-content font-semibold">{{ form.auto_approve_registration.label }}</span>
                             {% if form.auto_approve_registration.help_text %}
-                            <p class="text-sm text-gray-500 mt-1">{{ form.auto_approve_registration.help_text }}</p>
+                            <p class="text-sm text-base-content/60 mt-1">{{ form.auto_approve_registration.help_text }}</p>
                             {% endif %}
                         </div>
                     </label>
                     {% if form.auto_approve_registration.errors %}
-                    <label class="label">
-                        <span class="label-text-alt text-error">{{ form.auto_approve_registration.errors.0 }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-error">{{ form.auto_approve_registration.errors.0 }}</span>
                     </label>
                     {% endif %}
                 </div>
@@ -211,59 +211,59 @@
         </div>
 
         <!-- Membership -->
-        <div class="card bg-white shadow">
+        <div class="card bg-base-100 shadow">
             <div class="card-body">
                 <h2 class="card-title text-xl mb-4">Membership</h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div class="form-control w-full">
-                        <label class="label" for="{{ form.default_membership_fee.id_for_label }}">
-                            <span class="label-text font-semibold">{{ form.default_membership_fee.label }}</span>
+                    <div class="fieldset w-full">
+                        <label class="fieldset-label" for="{{ form.default_membership_fee.id_for_label }}">
+                            <span class="text-sm text-base-content font-semibold">{{ form.default_membership_fee.label }}</span>
                         </label>
                         {{ form.default_membership_fee }}
                         {% if form.default_membership_fee.help_text %}
-                        <label class="label">
-                            <span class="label-text-alt text-gray-500">{{ form.default_membership_fee.help_text }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-base-content/60">{{ form.default_membership_fee.help_text }}</span>
                         </label>
                         {% endif %}
                         {% if form.default_membership_fee.errors %}
-                        <label class="label">
-                            <span class="label-text-alt text-error">{{ form.default_membership_fee.errors.0 }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-error">{{ form.default_membership_fee.errors.0 }}</span>
                         </label>
                         {% endif %}
                     </div>
 
-                    <div class="form-control w-full">
-                        <label class="label" for="{{ form.max_members.id_for_label }}">
-                            <span class="label-text font-semibold">{{ form.max_members.label }}</span>
+                    <div class="fieldset w-full">
+                        <label class="fieldset-label" for="{{ form.max_members.id_for_label }}">
+                            <span class="text-sm text-base-content font-semibold">{{ form.max_members.label }}</span>
                         </label>
                         {{ form.max_members }}
                         {% if form.max_members.help_text %}
-                        <label class="label">
-                            <span class="label-text-alt text-gray-500">{{ form.max_members.help_text }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-base-content/60">{{ form.max_members.help_text }}</span>
                         </label>
                         {% endif %}
                         {% if form.max_members.errors %}
-                        <label class="label">
-                            <span class="label-text-alt text-error">{{ form.max_members.errors.0 }}</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs text-error">{{ form.max_members.errors.0 }}</span>
                         </label>
                         {% endif %}
                     </div>
                 </div>
 
-                <div class="form-control w-full">
-                    <label class="label" for="{{ form.payment_instructions.id_for_label }}">
-                        <span class="label-text font-semibold">{{ form.payment_instructions.label }}</span>
+                <div class="fieldset w-full">
+                    <label class="fieldset-label" for="{{ form.payment_instructions.id_for_label }}">
+                        <span class="text-sm text-base-content font-semibold">{{ form.payment_instructions.label }}</span>
                     </label>
                     {{ form.payment_instructions }}
                     {% if form.payment_instructions.help_text %}
-                    <label class="label">
-                        <span class="label-text-alt text-gray-500">{{ form.payment_instructions.help_text }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-base-content/60">{{ form.payment_instructions.help_text }}</span>
                     </label>
                     {% endif %}
                     {% if form.payment_instructions.errors %}
-                    <label class="label">
-                        <span class="label-text-alt text-error">{{ form.payment_instructions.errors.0 }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-error">{{ form.payment_instructions.errors.0 }}</span>
                     </label>
                     {% endif %}
                 </div>

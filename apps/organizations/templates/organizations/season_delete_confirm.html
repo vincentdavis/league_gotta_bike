@@ -7,12 +7,12 @@
 <div class="px-4 sm:px-0">
     <!-- Header -->
     <div class="mb-6">
-        <h1 class="text-3xl font-bold text-gray-900">Delete Season</h1>
-        <p class="text-gray-600 mt-1">{{ organization.name }}</p>
+        <h1 class="text-3xl font-bold text-base-content">Delete Season</h1>
+        <p class="text-base-content/70 mt-1">{{ organization.name }}</p>
     </div>
 
     <!-- Confirmation Card -->
-    <div class="card bg-white shadow max-w-2xl">
+    <div class="card bg-base-100 shadow max-w-2xl">
         <div class="card-body">
             <!-- Warning Icon -->
             <div class="flex justify-center mb-4">
@@ -25,7 +25,7 @@
 
             <!-- Confirmation Message -->
             <h2 class="text-2xl font-bold text-center mb-2">Are you sure?</h2>
-            <p class="text-center text-gray-600 mb-6">
+            <p class="text-center text-base-content/70 mb-6">
                 You are about to permanently delete this season. This action cannot be undone.
             </p>
 
@@ -33,23 +33,23 @@
             <div class="bg-base-200 rounded-lg p-4 mb-6">
                 <div class="space-y-3">
                     <div>
-                        <div class="text-sm text-gray-500">Season Name</div>
+                        <div class="text-sm text-base-content/60">Season Name</div>
                         <div class="font-semibold text-lg">{{ season.name }}</div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <div class="text-sm text-gray-500">Start Date</div>
+                            <div class="text-sm text-base-content/60">Start Date</div>
                             <div class="font-semibold">{{ season.start_date|date:"M d, Y" }}</div>
                         </div>
                         <div>
-                            <div class="text-sm text-gray-500">End Date</div>
+                            <div class="text-sm text-base-content/60">End Date</div>
                             <div class="font-semibold">{{ season.end_date|date:"M d, Y" }}</div>
                         </div>
                     </div>
 
                     <div>
-                        <div class="text-sm text-gray-500">Status</div>
+                        <div class="text-sm text-base-content/60">Status</div>
                         <div class="flex gap-2 mt-1">
                             {% if season.is_active %}
                             <span class="badge badge-success badge-sm">Active</span>
@@ -64,7 +64,7 @@
                     </div>
 
                     <div>
-                        <div class="text-sm text-gray-500">Registered Members</div>
+                        <div class="text-sm text-base-content/60">Registered Members</div>
                         <div class="font-semibold text-lg">{{ season.get_registered_count }}</div>
                     </div>
                 </div>
@@ -89,7 +89,7 @@
             <!-- What Will Be Deleted -->
             <div class="mb-6">
                 <h3 class="font-semibold mb-2">What will be deleted:</h3>
-                <ul class="list-disc list-inside space-y-1 text-sm text-gray-600">
+                <ul class="list-disc list-inside space-y-1 text-sm text-base-content/70">
                     <li>Season record: {{ season.name }}</li>
                     {% if season.get_registered_count > 0 %}
                     <li>{{ season.get_registered_count }} season membership record{{ season.get_registered_count|pluralize }}</li>

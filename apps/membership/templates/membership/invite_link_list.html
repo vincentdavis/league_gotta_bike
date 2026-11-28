@@ -6,8 +6,8 @@
 <div class="max-w-4xl mx-auto px-4 py-8">
     <div class="flex items-center justify-between mb-6">
         <div>
-            <h1 class="text-3xl font-bold text-gray-900 mb-1">Invite Links</h1>
-            <p class="text-gray-600">{{ organization.name }}</p>
+            <h1 class="text-3xl font-bold text-base-content mb-1">Invite Links</h1>
+            <p class="text-base-content/70">{{ organization.name }}</p>
         </div>
         <a href="{% url 'membership:invite_link_create' slug=organization.slug %}" class="btn btn-primary">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -32,7 +32,7 @@
                             <span class="badge badge-ghost badge-sm">Inactive</span>
                             {% endif %}
                         </div>
-                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/60">
                             <span>Used {{ link.use_count }} time{{ link.use_count|pluralize }}</span>
                             {% if link.max_uses %}
                             <span>Max: {{ link.max_uses }}</span>
@@ -47,7 +47,7 @@
                             <input type="text"
                                    value="{{ request.scheme }}://{{ request.get_host }}{% url 'membership:invite_accept' token=link.token %}"
                                    readonly
-                                   class="input input-bordered input-sm flex-1 font-mono text-xs"
+                                   class="input input-sm flex-1 font-mono text-xs"
                                    id="link-{{ link.pk }}" />
                             <button type="button"
                                     class="btn btn-ghost btn-sm"
@@ -75,7 +75,7 @@
     {% else %}
     <div class="card bg-base-100 shadow">
         <div class="card-body text-center py-12">
-            <p class="text-gray-500 mb-4">No invite links yet. Create one to share with potential members.</p>
+            <p class="text-base-content/60 mb-4">No invite links yet. Create one to share with potential members.</p>
             <a href="{% url 'membership:invite_link_create' slug=organization.slug %}" class="btn btn-primary btn-sm">
                 Create Invite Link
             </a>

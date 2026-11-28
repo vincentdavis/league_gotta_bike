@@ -20,49 +20,49 @@
                         </div>
                     {% endif %}
 
-                    <div class="form-control">
-                        <label class="label" for="{{ form.login.id_for_label }}">
-                            <span class="label-text">{{ form.login.label }}</span>
+                    <div class="fieldset">
+                        <label class="fieldset-label" for="{{ form.login.id_for_label }}">
+                            <span class="text-sm text-base-content">{{ form.login.label }}</span>
                         </label>
                         <input
                             type="text"
                             name="{{ form.login.name }}"
                             id="{{ form.login.id_for_label }}"
-                            class="input input-bordered w-full {% if form.login.errors %}input-error{% endif %}"
+                            class="input w-full {% if form.login.errors %}input-error{% endif %}"
                             placeholder="Enter your username"
                             value="{{ form.login.value|default:'' }}"
                             required
                         >
                         {% if form.login.errors %}
-                            <label class="label">
-                                <span class="label-text-alt text-error">{{ form.login.errors.0 }}</span>
+                            <label class="fieldset-label">
+                                <span class="text-xs text-error">{{ form.login.errors.0 }}</span>
                             </label>
                         {% endif %}
                     </div>
 
-                    <div class="form-control">
-                        <label class="label" for="{{ form.password.id_for_label }}">
-                            <span class="label-text">{{ form.password.label }}</span>
+                    <div class="fieldset">
+                        <label class="fieldset-label" for="{{ form.password.id_for_label }}">
+                            <span class="text-sm text-base-content">{{ form.password.label }}</span>
                         </label>
                         <input
                             type="password"
                             name="{{ form.password.name }}"
                             id="{{ form.password.id_for_label }}"
-                            class="input input-bordered w-full {% if form.password.errors %}input-error{% endif %}"
+                            class="input w-full {% if form.password.errors %}input-error{% endif %}"
                             placeholder="Enter your password"
                             required
                         >
                         {% if form.password.errors %}
-                            <label class="label">
-                                <span class="label-text-alt text-error">{{ form.password.errors.0 }}</span>
+                            <label class="fieldset-label">
+                                <span class="text-xs text-error">{{ form.password.errors.0 }}</span>
                             </label>
                         {% endif %}
-                        <label class="label">
-                            <a href="{% url 'account_reset_password' %}" class="label-text-alt link link-hover">Forgot password?</a>
+                        <label class="fieldset-label">
+                            <a href="{% url 'account_reset_password' %}" class="text-xs link link-hover">Forgot password?</a>
                         </label>
                     </div>
 
-                    <div class="form-control mt-6">
+                    <div class="fieldset mt-6">
                         <button type="submit" class="btn btn-primary w-full">
                             Sign In
                         </button>
@@ -76,7 +76,7 @@
                 {% if MFA_PASSKEY_LOGIN_ENABLED %}
                 <div class="divider">OR</div>
 
-                <div class="form-control">
+                <div class="fieldset">
                     <a href="{% url 'mfa_login_webauthn' %}" class="btn btn-outline w-full gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />

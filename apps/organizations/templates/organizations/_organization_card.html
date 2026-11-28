@@ -2,9 +2,9 @@
 {# Reusable organization card component #}
 {# Parameters: organization (required), permission_level (optional) #}
 
-<div class="bg-white overflow-visible shadow rounded-lg hover:shadow-lg transition-all duration-300 flex flex-col {% if permission_level %}border-l-4 border {% if permission_level == 'owner' %}border-primary{% elif permission_level == 'admin' %}border-success{% elif permission_level == 'manager' %}border-info{% else %}border-gray-300{% endif %}{% else %}border border-transparent hover:border-primary{% endif %}">
+<div class="bg-base-100 overflow-visible shadow rounded-lg hover:shadow-lg transition-all duration-300 flex flex-col {% if permission_level %}border-l-4 border {% if permission_level == 'owner' %}border-primary{% elif permission_level == 'admin' %}border-success{% elif permission_level == 'manager' %}border-info{% else %}border-base-300{% endif %}{% else %}border border-transparent hover:border-primary{% endif %}">
     <!-- Main Content - Clickable -->
-    <a href="{{ organization.get_absolute_url }}" class="p-4 flex-1 block hover:bg-gray-50 transition-colors">
+    <a href="{{ organization.get_absolute_url }}" class="p-4 flex-1 block hover:bg-base-200 transition-colors">
         <!-- Logo and Name - Left Aligned -->
         <div class="flex items-start justify-between mb-3">
             <div class="flex items-start gap-3">
@@ -12,12 +12,12 @@
                      alt="{{ organization.name }}"
                      class="h-20 w-20 rounded-full object-contain">
                 <div>
-                    <h3 class="text-xl font-semibold mb-1 text-gray-900">
+                    <h3 class="text-xl font-semibold mb-1 text-base-content">
                         {{ organization.name }}
                     </h3>
                     <!-- Parent League (if team belongs to a league) -->
                     {% if organization.type == 'team' and organization.parent %}
-                    <p class="text-xs text-gray-500">
+                    <p class="text-xs text-base-content/60">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                         </svg>
@@ -36,9 +36,9 @@
 
     <!-- Sponsors Section -->
     {% if organization.sponsors.all %}
-    <div class="px-4 bg-gray-50 border-t border-gray-200">
+    <div class="px-4 bg-base-200 border-t border-base-300">
         <div class="text-center mb-2">
-            <span class="text-xs text-gray-600 font-medium">Sponsors</span>
+            <span class="text-xs text-base-content/70 font-medium">Sponsors</span>
         </div>
         <div class="flex mb-2 flex-wrap gap-3 justify-center">
             {% for sponsor in organization.sponsors.all %}

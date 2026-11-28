@@ -13,27 +13,27 @@ class UserProfileForm(forms.ModelForm):
         fields = ['avatar', 'first_name', 'last_name', 'email', 'phone_number', 'dob']
         widgets = {
             'avatar': forms.FileInput(attrs={
-                'class': 'file-input file-input-bordered w-full',
+                'class': 'file-input w-full',
                 'accept': 'image/*'
             }),
             'first_name': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'First Name'
             }),
             'last_name': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'Last Name'
             }),
             'email': forms.EmailInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'email@example.com'
             }),
             'phone_number': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': '+1 555-555-5555'
             }),
             'dob': forms.DateInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'date'
             }),
         }

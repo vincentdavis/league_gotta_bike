@@ -7,8 +7,8 @@
     <div class="max-w-7xl mx-auto">
         <!-- Page Header -->
         <div class="mb-8">
-            <h1 class="text-3xl font-bold text-gray-900">My Profile</h1>
-            <p class="text-gray-500 mt-2">Manage your personal information and view your organizations</p>
+            <h1 class="text-3xl font-bold text-base-content">My Profile</h1>
+            <p class="text-base-content/60 mt-2">Manage your personal information and view your organizations</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -28,9 +28,9 @@
                             {% endif %}
 
                             <!-- Avatar/Profile Photo -->
-                            <div class="form-control">
-                                <label class="label" for="{{ form.avatar.id_for_label }}">
-                                    <span class="label-text font-semibold">{{ form.avatar.label }}</span>
+                            <div class="fieldset">
+                                <label class="fieldset-label" for="{{ form.avatar.id_for_label }}">
+                                    <span class="text-sm text-base-content font-semibold">{{ form.avatar.label }}</span>
                                 </label>
                                 {% if user.avatar %}
                                     <div class="mb-3 flex items-center gap-4">
@@ -40,29 +40,29 @@
                                             </div>
                                         </div>
                                         <div>
-                                            <p class="text-sm text-gray-500">Current profile photo</p>
-                                            <p class="text-xs text-gray-400">Upload a new photo to replace</p>
+                                            <p class="text-sm text-base-content/60">Current profile photo</p>
+                                            <p class="text-xs text-base-content/50">Upload a new photo to replace</p>
                                         </div>
                                     </div>
                                 {% else %}
                                     <div class="mb-3">
-                                        <div class="avatar placeholder">
+                                        <div class="avatar avatar-placeholder">
                                             <div class="bg-neutral text-neutral-content rounded-full w-24 h-24">
                                                 <span class="text-3xl">{{ user.first_name.0 }}{{ user.last_name.0 }}</span>
                                             </div>
                                         </div>
-                                        <p class="text-sm text-gray-500 mt-2">No profile photo uploaded</p>
+                                        <p class="text-sm text-base-content/60 mt-2">No profile photo uploaded</p>
                                     </div>
                                 {% endif %}
                                 {{ form.avatar }}
                                 {% if form.avatar.errors %}
-                                    <label class="label">
-                                        <span class="label-text-alt text-error">{{ form.avatar.errors.0 }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs text-error">{{ form.avatar.errors.0 }}</span>
                                     </label>
                                 {% endif %}
                                 {% if form.avatar.help_text %}
-                                    <label class="label">
-                                        <span class="label-text-alt">{{ form.avatar.help_text }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs">{{ form.avatar.help_text }}</span>
                                     </label>
                                 {% endif %}
                             </div>
@@ -70,53 +70,53 @@
                             <div class="divider"></div>
 
                             <!-- Username (read-only) -->
-                            <div class="form-control">
-                                <label class="label">
-                                    <span class="label-text font-semibold">Username</span>
+                            <div class="fieldset">
+                                <label class="fieldset-label">
+                                    <span class="text-sm text-base-content font-semibold">Username</span>
                                 </label>
-                                <input type="text" value="{{ user.username }}" class="input input-bordered" disabled>
+                                <input type="text" value="{{ user.username }}" class="input w-full" disabled>
                             </div>
 
                             <!-- First Name -->
-                            <div class="form-control">
-                                <label class="label" for="{{ form.first_name.id_for_label }}">
-                                    <span class="label-text font-semibold">{{ form.first_name.label }}</span>
+                            <div class="fieldset">
+                                <label class="fieldset-label" for="{{ form.first_name.id_for_label }}">
+                                    <span class="text-sm text-base-content font-semibold">{{ form.first_name.label }}</span>
                                 </label>
                                 {{ form.first_name }}
                                 {% if form.first_name.errors %}
-                                    <label class="label">
-                                        <span class="label-text-alt text-error">{{ form.first_name.errors.0 }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs text-error">{{ form.first_name.errors.0 }}</span>
                                     </label>
                                 {% endif %}
                             </div>
 
                             <!-- Last Name -->
-                            <div class="form-control">
-                                <label class="label" for="{{ form.last_name.id_for_label }}">
-                                    <span class="label-text font-semibold">{{ form.last_name.label }}</span>
+                            <div class="fieldset">
+                                <label class="fieldset-label" for="{{ form.last_name.id_for_label }}">
+                                    <span class="text-sm text-base-content font-semibold">{{ form.last_name.label }}</span>
                                 </label>
                                 {{ form.last_name }}
                                 {% if form.last_name.errors %}
-                                    <label class="label">
-                                        <span class="label-text-alt text-error">{{ form.last_name.errors.0 }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs text-error">{{ form.last_name.errors.0 }}</span>
                                     </label>
                                 {% endif %}
                             </div>
 
                             <!-- Email -->
-                            <div class="form-control">
-                                <label class="label" for="{{ form.email.id_for_label }}">
-                                    <span class="label-text font-semibold">{{ form.email.label }}</span>
+                            <div class="fieldset">
+                                <label class="fieldset-label" for="{{ form.email.id_for_label }}">
+                                    <span class="text-sm text-base-content font-semibold">{{ form.email.label }}</span>
                                 </label>
                                 {{ form.email }}
                                 {% if form.email.errors %}
-                                    <label class="label">
-                                        <span class="label-text-alt text-error">{{ form.email.errors.0 }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs text-error">{{ form.email.errors.0 }}</span>
                                     </label>
                                 {% endif %}
                                 {% if form.email.help_text %}
-                                    <label class="label">
-                                        <span class="label-text-alt">{{ form.email.help_text }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs">{{ form.email.help_text }}</span>
                                     </label>
                                 {% endif %}
 
@@ -146,19 +146,19 @@
                             </div>
 
                             <!-- Phone Number -->
-                            <div class="form-control">
-                                <label class="label" for="{{ form.phone_number.id_for_label }}">
-                                    <span class="label-text font-semibold">{{ form.phone_number.label }}</span>
+                            <div class="fieldset">
+                                <label class="fieldset-label" for="{{ form.phone_number.id_for_label }}">
+                                    <span class="text-sm text-base-content font-semibold">{{ form.phone_number.label }}</span>
                                 </label>
                                 {{ form.phone_number }}
                                 {% if form.phone_number.errors %}
-                                    <label class="label">
-                                        <span class="label-text-alt text-error">{{ form.phone_number.errors.0 }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs text-error">{{ form.phone_number.errors.0 }}</span>
                                     </label>
                                 {% endif %}
                                 {% if form.phone_number.help_text %}
-                                    <label class="label">
-                                        <span class="label-text-alt">{{ form.phone_number.help_text }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs">{{ form.phone_number.help_text }}</span>
                                     </label>
                                 {% endif %}
 
@@ -185,7 +185,7 @@
                                                         Verify Phone
                                                     </button>
                                                 </div>
-                                                <p class="text-xs italic bg-yellow-200 text-yellow-900 px-2 py-1 rounded inline-flex items-center gap-1">
+                                                <p class="text-xs italic bg-warning/30 text-warning-content px-2 py-1 rounded inline-flex items-center gap-1">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                     </svg>
@@ -198,30 +198,30 @@
                             </div>
 
                             <!-- Date of Birth -->
-                            <div class="form-control">
-                                <label class="label" for="{{ form.dob.id_for_label }}">
-                                    <span class="label-text font-semibold">{{ form.dob.label }}</span>
+                            <div class="fieldset">
+                                <label class="fieldset-label" for="{{ form.dob.id_for_label }}">
+                                    <span class="text-sm text-base-content font-semibold">{{ form.dob.label }}</span>
                                 </label>
                                 {{ form.dob }}
                                 {% if form.dob.errors %}
-                                    <label class="label">
-                                        <span class="label-text-alt text-error">{{ form.dob.errors.0 }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs text-error">{{ form.dob.errors.0 }}</span>
                                     </label>
                                 {% endif %}
                                 {% if form.dob.help_text %}
-                                    <label class="label">
-                                        <span class="label-text-alt">{{ form.dob.help_text }}</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs">{{ form.dob.help_text }}</span>
                                     </label>
                                 {% endif %}
                                 {% if user.dob %}
-                                    <label class="label">
-                                        <span class="label-text-alt">Racing Age: {{ user.racing_age }} years</span>
+                                    <label class="fieldset-label">
+                                        <span class="text-xs">Racing Age: {{ user.racing_age }} years</span>
                                     </label>
                                 {% endif %}
                             </div>
 
                             <!-- Submit Button -->
-                            <div class="form-control mt-6">
+                            <div class="fieldset mt-6">
                                 <button type="submit" class="btn btn-primary">
                                     Save Changes
                                 </button>
@@ -251,17 +251,17 @@
                         {% if memberships %}
                             <div class="space-y-3">
                                 {% for membership in memberships %}
-                                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                    <div class="border border-base-300 rounded-lg p-4 hover:shadow-md transition-shadow">
                                         <div class="flex items-start justify-between">
                                             <div class="flex-1">
-                                                <h3 class="font-semibold text-gray-900">
-                                                    <a href="{{ membership.organization.get_absolute_url }}" class="hover:text-blue-600">
+                                                <h3 class="font-semibold text-base-content">
+                                                    <a href="{{ membership.organization.get_absolute_url }}" class="hover:text-primary">
                                                         {{ membership.organization.name }}
                                                     </a>
                                                 </h3>
-                                                <p class="text-sm text-gray-500">{{ membership.organization.get_type_display }}</p>
+                                                <p class="text-sm text-base-content/60">{{ membership.organization.get_type_display }}</p>
                                                 {% if membership.organization.parent %}
-                                                    <p class="text-xs text-gray-400 mt-1">in {{ membership.organization.parent.name }}</p>
+                                                    <p class="text-xs text-base-content/50 mt-1">in {{ membership.organization.parent.name }}</p>
                                                 {% endif %}
                                             </div>
                                             <div>
@@ -271,14 +271,14 @@
                                             </div>
                                         </div>
                                         <div class="mt-2">
-                                            <p class="text-xs text-gray-500">
+                                            <p class="text-xs text-base-content/60">
                                                 <span class="font-medium">Role:</span> {{ membership.get_role_display }}
                                             </p>
-                                            <p class="text-xs text-gray-500">
+                                            <p class="text-xs text-base-content/60">
                                                 <span class="font-medium">Permission:</span> {{ membership.get_permission_level_display }}
                                             </p>
                                             {% if membership.join_date %}
-                                                <p class="text-xs text-gray-400 mt-1">
+                                                <p class="text-xs text-base-content/50 mt-1">
                                                     Joined {{ membership.join_date|date:"M d, Y" }}
                                                 </p>
                                             {% endif %}
@@ -288,10 +288,10 @@
                             </div>
                         {% else %}
                             <div class="text-center py-8">
-                                <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="mx-auto h-12 w-12 text-base-content/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                                 </svg>
-                                <p class="mt-2 text-sm text-gray-500">You haven't joined any organizations yet.</p>
+                                <p class="mt-2 text-sm text-base-content/60">You haven't joined any organizations yet.</p>
                                 <a href="{% url 'organizations:league_list' %}" class="btn btn-primary btn-sm mt-4">
                                     Browse Organizations
                                 </a>
@@ -320,15 +320,15 @@
 
         <!-- Step 2: Enter Code -->
         <div id="enterCodeStep" style="display: none;">
-            <p class="py-2 text-sm text-gray-600">Enter the 4-digit code sent to {{ user.phone_number }}</p>
+            <p class="py-2 text-sm text-base-content/70">Enter the 4-digit code sent to {{ user.phone_number }}</p>
             <form id="verifyCodeForm" method="post" action="{% url 'accounts:verify_phone_confirm' %}">
                 {% csrf_token %}
-                <div class="form-control">
+                <div class="fieldset">
                     <input type="text" name="code" id="verificationCode" maxlength="4" pattern="[0-9]{4}"
-                           class="input input-bordered text-center text-2xl tracking-widest font-mono"
+                           class="input w-full text-center text-2xl tracking-widest font-mono"
                            placeholder="0000" required autofocus>
-                    <label class="label">
-                        <span class="label-text-alt" id="errorMessage"></span>
+                    <label class="fieldset-label">
+                        <span class="text-xs" id="errorMessage"></span>
                     </label>
                 </div>
                 <div class="modal-action">

@@ -5,8 +5,8 @@
 {% block content %}
 <div class="max-w-2xl mx-auto px-4 py-8">
     <div class="mb-6">
-        <h1 class="text-3xl font-bold text-gray-900">Change Permission Level</h1>
-        <p class="text-gray-600">{{ object.user.get_full_name }} in {{ organization.name }}</p>
+        <h1 class="text-3xl font-bold text-base-content">Change Permission Level</h1>
+        <p class="text-base-content/70">{{ object.user.get_full_name }} in {{ organization.name }}</p>
     </div>
 
     <div class="card bg-base-100 shadow-xl">
@@ -14,14 +14,14 @@
             <!-- Member info -->
             <div class="bg-base-200 rounded-lg p-4 mb-4">
                 <div class="flex items-center gap-4">
-                    <div class="avatar placeholder">
+                    <div class="avatar avatar-placeholder">
                         <div class="bg-primary text-primary-content rounded-full w-12">
                             <span>{{ object.user.first_name.0|upper }}{{ object.user.last_name.0|upper }}</span>
                         </div>
                     </div>
                     <div>
-                        <p class="font-bold text-gray-900">{{ object.user.get_full_name }}</p>
-                        <p class="text-sm text-gray-500">Currently: {{ object.get_permission_level_display }}</p>
+                        <p class="font-bold text-base-content">{{ object.user.get_full_name }}</p>
+                        <p class="text-sm text-base-content/60">Currently: {{ object.get_permission_level_display }}</p>
                     </div>
                 </div>
             </div>
@@ -43,13 +43,13 @@
                     </div>
                 {% endif %}
 
-                <div class="form-control mb-6">
-                    <label class="label" for="{{ form.permission_level.id_for_label }}">
-                        <span class="label-text font-semibold">Permission level</span>
+                <div class="fieldset mb-6">
+                    <label class="fieldset-label" for="{{ form.permission_level.id_for_label }}">
+                        <span class="text-sm text-base-content font-semibold">Permission level</span>
                     </label>
                     {{ form.permission_level }}
                     {% if form.permission_level.errors %}
-                        <label class="label"><span class="label-text-alt text-error">{{ form.permission_level.errors.0 }}</span></label>
+                        <label class="fieldset-label"><span class="text-xs text-error">{{ form.permission_level.errors.0 }}</span></label>
                     {% endif %}
                 </div>
 

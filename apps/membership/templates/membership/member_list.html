@@ -5,13 +5,13 @@
 {% block content %}
 <div class="max-w-7xl mx-auto px-4 py-8">
     <!-- Header -->
-    <div class="flex justify-between items-center mb-6">
+    <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
         <div>
-            <h1 class="text-3xl font-bold text-gray-900">{{ organization.name }} Members</h1>
-            <p class="text-gray-600 mt-1">Manage your organization's members</p>
+            <h1 class="text-3xl font-bold text-base-content">{{ organization.name }} Members</h1>
+            <p class="text-base-content/70 mt-1">Manage your organization's members</p>
         </div>
         {% if can_manage %}
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
             <a href="{% url 'membership:invite' slug=organization.slug %}" class="btn btn-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -31,7 +31,7 @@
     </div>
 
     <!-- Stats -->
-    <div class="stats stats-horizontal shadow mb-6 w-full">
+    <div class="stats stats-vertical sm:stats-horizontal shadow mb-6 w-full">
         <div class="stat">
             <div class="stat-title">Total Members</div>
             <div class="stat-value">{{ total_count }}</div>
@@ -53,40 +53,40 @@
     <div class="card bg-base-100 shadow-xl mb-6">
         <div class="card-body">
             <form method="get" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text">Search name or email</span>
+                <div class="fieldset">
+                    <label class="fieldset-label">
+                        <span class="text-sm text-base-content">Search name or email</span>
                     </label>
                     <input type="text" name="q" value="{{ request.GET.q|default:'' }}"
-                           placeholder="Type to search..." class="input input-bordered w-full">
+                           placeholder="Type to search..." class="input w-full">
                 </div>
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text">Permission Level</span>
+                <div class="fieldset">
+                    <label class="fieldset-label">
+                        <span class="text-sm text-base-content">Permission Level</span>
                     </label>
-                    <select name="permission_level" class="select select-bordered">
+                    <select name="permission_level" class="select w-full">
                         <option value="">All Permission Levels</option>
                         {% for value, label in permission_levels %}
                         <option value="{{ value }}" {% if request.GET.permission_level == value %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select>
                 </div>
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text">Role</span>
+                <div class="fieldset">
+                    <label class="fieldset-label">
+                        <span class="text-sm text-base-content">Role</span>
                     </label>
-                    <select name="role" class="select select-bordered">
+                    <select name="role" class="select w-full">
                         <option value="">All Roles</option>
                         {% for value, label in available_roles %}
                         <option value="{{ value }}" {% if request.GET.role == value %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select>
                 </div>
-                <div class="form-control">
-                    <label class="label">
-                        <span class="label-text">Status</span>
+                <div class="fieldset">
+                    <label class="fieldset-label">
+                        <span class="text-sm text-base-content">Status</span>
                     </label>
-                    <select name="status" class="select select-bordered">
+                    <select name="status" class="select w-full">
                         <option value="">All Statuses</option>
                         {% for value, label in member_statuses %}
                         <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
@@ -127,7 +127,7 @@
                         <tr>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="avatar placeholder">
+                                    <div class="avatar avatar-placeholder">
                                         <div class="bg-primary text-primary-content rounded-full w-12">
                                             <span class="text-sm">{{ membership.user.first_name.0|upper }}{{ membership.user.last_name.0|upper }}</span>
                                         </div>
@@ -141,10 +141,10 @@
                             <td>{{ membership.user.email }}</td>
                             <td>
                                 <span class="badge
-                                    {% if membership.permission_level == 'owner' %}badge-error
-                                    {% elif membership.permission_level == 'admin' %}badge-warning
-                                    {% elif membership.permission_level == 'manager' %}badge-info
-                                    {% else %}badge-ghost{% endif %}">
+ {% if membership.permission_level == 'owner' %}badge-error
+ {% elif membership.permission_level == 'admin' %}badge-warning
+ {% elif membership.permission_level == 'manager' %}badge-info
+ {% else %}badge-ghost{% endif %}">
                                     {{ membership.get_permission_level_display }}
                                 </span>
                             </td>
@@ -156,14 +156,14 @@
                                     {% endfor %}
                                 </div>
                                 {% else %}
-                                <span class="text-gray-400 text-sm">No roles</span>
+                                <span class="text-base-content/50 text-sm">No roles</span>
                                 {% endif %}
                             </td>
                             <td>
                                 <span class="badge
-                                    {% if membership.status == 'active' %}badge-success
-                                    {% elif membership.status == 'prospect' %}badge-warning
-                                    {% else %}badge-ghost{% endif %}">
+ {% if membership.status == 'active' %}badge-success
+ {% elif membership.status == 'prospect' %}badge-warning
+ {% else %}badge-ghost{% endif %}">
                                     {{ membership.get_status_display }}
                                 </span>
                             </td>
@@ -195,15 +195,15 @@
             <!-- Pagination -->
             {% if is_paginated %}
             <div class="flex justify-center mt-6">
-                <div class="btn-group">
+                <div class="join">
                     {% if page_obj.has_previous %}
-                    <a href="{% querystring page=1 %}" class="btn btn-sm">«</a>
-                    <a href="{% querystring page=page_obj.previous_page_number %}" class="btn btn-sm">‹</a>
+                    <a href="{% querystring page=1 %}" class="join-item btn btn-sm" aria-label="First page">«</a>
+                    <a href="{% querystring page=page_obj.previous_page_number %}" class="join-item btn btn-sm" aria-label="Previous page">‹</a>
                     {% endif %}
-                    <a class="btn btn-sm btn-active">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</a>
+                    <span class="join-item btn btn-sm btn-active pointer-events-none" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
                     {% if page_obj.has_next %}
-                    <a href="{% querystring page=page_obj.next_page_number %}" class="btn btn-sm">›</a>
-                    <a href="{% querystring page=page_obj.paginator.num_pages %}" class="btn btn-sm">»</a>
+                    <a href="{% querystring page=page_obj.next_page_number %}" class="join-item btn btn-sm" aria-label="Next page">›</a>
+                    <a href="{% querystring page=page_obj.paginator.num_pages %}" class="join-item btn btn-sm" aria-label="Last page">»</a>
                     {% endif %}
                 </div>
             </div>
@@ -211,11 +211,11 @@
             {% else %}
             <!-- Empty State -->
             <div class="text-center py-12">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">No members found</h3>
-                <p class="text-gray-600 mb-6">No members match your current filters</p>
+                <h3 class="text-2xl font-bold text-base-content mb-2">No members found</h3>
+                <p class="text-base-content/70 mb-6">No members match your current filters</p>
                 {% if can_manage %}
                 <a href="{% url 'membership:invite' slug=organization.slug %}" class="btn btn-primary">
                     Invite First Member

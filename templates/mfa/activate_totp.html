@@ -19,7 +19,7 @@
 
                 {% if qr_code_url %}
                     <div class="flex flex-col items-center mb-6">
-                        <div class="bg-white p-4 rounded-lg shadow-inner mb-4">
+                        <div class="bg-base-100 p-4 rounded-lg shadow-inner mb-4">
                             <img src="{{ qr_code_url }}" alt="QR Code" class="w-48 h-48">
                         </div>
                         <p class="text-sm text-base-content/70 text-center">Scan this QR code with your authenticator app</p>
@@ -27,15 +27,15 @@
 
                     <div class="divider">OR</div>
 
-                    <div class="form-control mb-6">
-                        <label class="label">
-                            <span class="label-text font-semibold">Manual Entry Key</span>
+                    <div class="fieldset mb-6">
+                        <label class="fieldset-label">
+                            <span class="text-sm text-base-content font-semibold">Manual Entry Key</span>
                         </label>
                         <div class="join w-full">
                             <input
                                 type="text"
                                 value="{{ secret }}"
-                                class="input input-bordered join-item flex-1 font-mono text-sm"
+                                class="input join-item flex-1 font-mono text-sm"
                                 readonly
                                 id="manual-key"
                             >
@@ -47,8 +47,8 @@
                                 Copy
                             </button>
                         </div>
-                        <label class="label">
-                            <span class="label-text-alt">Enter this key manually if you can't scan the QR code</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs">Enter this key manually if you can't scan the QR code</span>
                         </label>
                     </div>
                 {% endif %}
@@ -62,15 +62,15 @@
                         </div>
                     {% endif %}
 
-                    <div class="form-control">
-                        <label class="label" for="{{ form.code.id_for_label }}">
-                            <span class="label-text font-semibold">Verification Code</span>
+                    <div class="fieldset">
+                        <label class="fieldset-label" for="{{ form.code.id_for_label }}">
+                            <span class="text-sm text-base-content font-semibold">Verification Code</span>
                         </label>
                         <input
                             type="text"
                             name="{{ form.code.name }}"
                             id="{{ form.code.id_for_label }}"
-                            class="input input-bordered input-lg w-full text-center tracking-widest {% if form.code.errors %}input-error{% endif %}"
+                            class="input input-lg w-full text-center tracking-widest {% if form.code.errors %}input-error{% endif %}"
                             placeholder="000000"
                             autocomplete="one-time-code"
                             inputmode="numeric"
@@ -78,17 +78,17 @@
                             maxlength="6"
                             required
                         >
-                        <label class="label">
-                            <span class="label-text-alt">Enter the 6-digit code from your authenticator app to confirm setup</span>
+                        <label class="fieldset-label">
+                            <span class="text-xs">Enter the 6-digit code from your authenticator app to confirm setup</span>
                         </label>
                         {% if form.code.errors %}
-                            <label class="label">
-                                <span class="label-text-alt text-error">{{ form.code.errors.0 }}</span>
+                            <label class="fieldset-label">
+                                <span class="text-xs text-error">{{ form.code.errors.0 }}</span>
                             </label>
                         {% endif %}
                     </div>
 
-                    <div class="form-control mt-6">
+                    <div class="fieldset mt-6">
                         <button type="submit" class="btn btn-primary w-full">
                             Activate Authenticator
                         </button>

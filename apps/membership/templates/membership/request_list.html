@@ -7,8 +7,8 @@
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
         <div>
-            <h1 class="text-3xl font-bold text-gray-900">Pending Requests</h1>
-            <p class="text-gray-600 mt-1">{{ organization.name }} - Review membership requests</p>
+            <h1 class="text-3xl font-bold text-base-content">Pending Requests</h1>
+            <p class="text-base-content/70 mt-1">{{ organization.name }} - Review membership requests</p>
         </div>
         <a href="{% url 'membership:member_list' slug=organization.slug %}" class="btn btn-ghost">
             &larr; Back to Members
@@ -34,7 +34,7 @@
                         <tr>
                             <td>
                                 <div class="flex items-center gap-3">
-                                    <div class="avatar placeholder">
+                                    <div class="avatar avatar-placeholder">
                                         <div class="bg-warning text-warning-content rounded-full w-12">
                                             <span class="text-sm">{{ membership_request.user.first_name.0|upper }}{{ membership_request.user.last_name.0|upper }}</span>
                                         </div>
@@ -60,11 +60,11 @@
             {% else %}
             <!-- Empty State -->
             <div class="text-center py-12">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-gray-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-base-content/30 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                <h3 class="text-2xl font-bold text-gray-900 mb-2">No pending requests</h3>
-                <p class="text-gray-600">All membership requests have been processed.</p>
+                <h3 class="text-2xl font-bold text-base-content mb-2">No pending requests</h3>
+                <p class="text-base-content/70">All membership requests have been processed.</p>
             </div>
             {% endif %}
         </div>

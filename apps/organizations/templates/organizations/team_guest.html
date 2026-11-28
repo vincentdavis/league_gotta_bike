@@ -20,8 +20,8 @@
              alt="{{ team.name }}"
              class="h-32 w-32 rounded-full object-contain shadow-lg">
         <div class="text-center sm:text-left">
-            <h1 class="text-4xl font-bold text-gray-900 mb-2">{{ team.name }}</h1>
-            <p class="text-lg text-gray-600">
+            <h1 class="text-4xl font-bold text-base-content mb-2">{{ team.name }}</h1>
+            <p class="text-lg text-base-content/70">
                 {{ team.get_type_display }}{% if team_profile.team_type %} : {{ team_profile.get_team_type_display }}{% endif %}
             </p>
             <!-- Social Media Links -->
@@ -33,16 +33,16 @@
 
     <!-- Description -->
     {% if team.description %}
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 class="text-xl font-semibold text-gray-900 mb-3">About</h2>
-        <p class="text-gray-700 whitespace-pre-wrap">{{ team.description }}</p>
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
+        <h2 class="text-xl font-semibold text-base-content mb-3">About</h2>
+        <p class="text-base-content/80 whitespace-pre-wrap">{{ team.description }}</p>
     </div>
     {% endif %}
 
     <!-- Contact Information Card -->
     {% if league or team.contact_email or team.contact_phone or team.website_url %}
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 class="text-xl font-semibold text-gray-900 mb-4">Contact Information</h2>
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
+        <h2 class="text-xl font-semibold text-base-content mb-4">Contact Information</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {% if league %}
             <div class="flex items-start gap-3">
@@ -50,7 +50,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
                 <div>
-                    <h3 class="font-semibold text-gray-900 mb-1">League</h3>
+                    <h3 class="font-semibold text-base-content mb-1">League</h3>
                     <a href="{% url 'organizations:league_guest' league_slug=league.slug %}" class="text-primary hover:text-primary-focus">{{ league.name }}</a>
                 </div>
             </div>
@@ -62,7 +62,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 <div>
-                    <h3 class="font-semibold text-gray-900 mb-1">Email</h3>
+                    <h3 class="font-semibold text-base-content mb-1">Email</h3>
                     <a href="mailto:{{ team.contact_email }}" class="text-primary hover:text-primary-focus break-all">{{ team.contact_email }}</a>
                 </div>
             </div>
@@ -74,7 +74,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 <div>
-                    <h3 class="font-semibold text-gray-900 mb-1">Phone</h3>
+                    <h3 class="font-semibold text-base-content mb-1">Phone</h3>
                     <a href="tel:{{ team.contact_phone }}" class="text-primary hover:text-primary-focus">{{ team.contact_phone }}</a>
                 </div>
             </div>
@@ -86,7 +86,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                 </svg>
                 <div>
-                    <h3 class="font-semibold text-gray-900 mb-1">Website</h3>
+                    <h3 class="font-semibold text-base-content mb-1">Website</h3>
                     <a href="{{ team.website_url }}" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary-focus inline-flex items-center gap-1">
                         Visit Website
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -102,17 +102,17 @@
 
     <!-- Sponsors Section -->
     {% if sponsors %}
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 class="text-xl font-semibold text-gray-900 mb-3">Our Sponsors</h2>
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
+        <h2 class="text-xl font-semibold text-base-content mb-3">Our Sponsors</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {% for sponsor in sponsors %}
-            <a href="{{ sponsor.get_absolute_url }}" class="border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-shadow block">
+            <a href="{{ sponsor.get_absolute_url }}" class="border border-base-300 rounded-lg p-4 hover:shadow-lg transition-shadow block">
                 {% if sponsor.logo %}
                 <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" class="h-16 w-16 object-contain mb-3 mx-auto">
                 {% endif %}
-                <h3 class="font-semibold text-gray-900 text-center mb-2">{{ sponsor.name }}</h3>
+                <h3 class="font-semibold text-base-content text-center mb-2">{{ sponsor.name }}</h3>
                 {% if sponsor.description %}
-                <p class="text-sm text-gray-600 line-clamp-2 text-center">{{ sponsor.description }}</p>
+                <p class="text-sm text-base-content/70 line-clamp-2 text-center">{{ sponsor.description }}</p>
                 {% endif %}
             </a>
             {% endfor %}

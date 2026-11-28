@@ -2,15 +2,15 @@
 {# Event card component for home page #}
 {# Parameters: event (required) #}
 
-<div class="bg-white shadow rounded-lg hover:shadow-lg transition-all duration-300 p-4 border border-transparent hover:border-primary">
+<div class="bg-base-100 shadow rounded-lg hover:shadow-lg transition-all duration-300 p-4 border border-transparent hover:border-primary">
     <!-- Event header with link -->
     <a href="{{ event.get_absolute_url }}" class="block mb-3">
-        <h3 class="text-lg font-semibold text-gray-900 hover:text-primary">
+        <h3 class="text-lg font-semibold text-base-content hover:text-primary">
             {{ event.title }}
         </h3>
 
         <!-- Organization -->
-        <p class="text-sm text-gray-500 mt-1">
+        <p class="text-sm text-base-content/60 mt-1">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
@@ -18,7 +18,7 @@
         </p>
 
         <!-- Date and time -->
-        <p class="text-sm text-gray-600 mt-1">
+        <p class="text-sm text-base-content/70 mt-1">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
@@ -34,10 +34,10 @@
     </a>
 
     <!-- RSVP Status and Buttons -->
-    <div class="mt-3 pt-3 border-t border-gray-200">
+    <div class="mt-3 pt-3 border-t border-base-300">
         <!-- Current RSVP status -->
         <div class="flex items-center justify-between mb-2">
-            <span class="text-sm text-gray-600">Your RSVP:</span>
+            <span class="text-sm text-base-content/70">Your RSVP:</span>
             <span class="badge badge-sm {% if event.user_rsvp_status == 'attending' %}badge-success{% elif event.user_rsvp_status == 'maybe' %}badge-warning{% elif event.user_rsvp_status == 'not_attending' %}badge-error{% else %}badge-ghost{% endif %}">
                 {% if event.user_rsvp_status == 'attending' %}Attending
                 {% elif event.user_rsvp_status == 'maybe' %}Maybe

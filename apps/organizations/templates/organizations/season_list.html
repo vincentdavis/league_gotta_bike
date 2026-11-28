@@ -8,8 +8,8 @@
     <!-- Header -->
     <div class="mb-6 flex items-center justify-between">
         <div>
-            <h1 class="text-3xl font-bold text-gray-900">Seasons</h1>
-            <p class="text-gray-600 mt-1">{{ organization.name }}</p>
+            <h1 class="text-3xl font-bold text-base-content">Seasons</h1>
+            <p class="text-base-content/70 mt-1">{{ organization.name }}</p>
         </div>
         {% if can_manage %}
         <a href="{% url 'organizations:season_create' slug=organization.slug %}" class="btn btn-primary">
@@ -23,7 +23,7 @@
 
     <!-- Seasons Table -->
     {% if seasons %}
-    <div class="bg-white shadow rounded-lg overflow-hidden">
+    <div class="bg-base-100 shadow rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
             <table class="table w-full">
                 <thead>
@@ -40,13 +40,13 @@
                 </thead>
                 <tbody>
                     {% for season in seasons %}
-                    <tr class="hover">
+                    <tr class="hover:bg-base-200">
                         <td>
                             <div class="flex items-center gap-2">
                                 <div>
                                     <div class="font-semibold">{{ season.name }}</div>
                                     {% if season.description %}
-                                    <div class="text-sm text-gray-500 line-clamp-1">{{ season.description }}</div>
+                                    <div class="text-sm text-base-content/60 line-clamp-1">{{ season.description }}</div>
                                     {% endif %}
                                 </div>
                                 {% if season.is_active %}
@@ -57,7 +57,7 @@
                         <td>
                             <div class="text-sm">
                                 <div>{{ season.start_date|date:"M d, Y" }}</div>
-                                <div class="text-gray-500">to {{ season.end_date|date:"M d, Y" }}</div>
+                                <div class="text-base-content/60">to {{ season.end_date|date:"M d, Y" }}</div>
                             </div>
                             {% if season.is_current %}
                             <span class="badge badge-info badge-xs mt-1">Current</span>
@@ -73,9 +73,9 @@
                             <div class="text-sm">
                                 <div>Opens: {{ season.registration_open_date|date:"M d, Y" }}</div>
                                 {% if season.registration_close_date %}
-                                <div class="text-gray-500">Closes: {{ season.registration_close_date|date:"M d, Y" }}</div>
+                                <div class="text-base-content/60">Closes: {{ season.registration_close_date|date:"M d, Y" }}</div>
                                 {% else %}
-                                <div class="text-gray-500">No deadline</div>
+                                <div class="text-base-content/60">No deadline</div>
                                 {% endif %}
                             </div>
                             {% if season.registration_is_open %}
@@ -95,9 +95,9 @@
                             <div class="text-sm">
                                 <div class="font-semibold">{{ season.get_registered_count }}</div>
                                 {% if season.max_members %}
-                                <div class="text-gray-500">of {{ season.max_members }} max</div>
+                                <div class="text-base-content/60">of {{ season.max_members }} max</div>
                                 {% else %}
-                                <div class="text-gray-500">unlimited</div>
+                                <div class="text-base-content/60">unlimited</div>
                                 {% endif %}
                             </div>
                         </td>
@@ -127,12 +127,12 @@
     </div>
     {% else %}
     <!-- Empty State -->
-    <div class="bg-white shadow rounded-lg p-12 text-center">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <div class="bg-base-100 shadow rounded-lg p-12 text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto text-base-content/50 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
         </svg>
-        <h3 class="text-xl font-semibold text-gray-900 mb-2">No Seasons Yet</h3>
-        <p class="text-gray-600 mb-6">Get started by creating your first season for {{ organization.name }}.</p>
+        <h3 class="text-xl font-semibold text-base-content mb-2">No Seasons Yet</h3>
+        <p class="text-base-content/70 mb-6">Get started by creating your first season for {{ organization.name }}.</p>
         {% if can_manage %}
         <a href="{% url 'organizations:season_create' slug=organization.slug %}" class="btn btn-primary">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -5,8 +5,8 @@
 {% block content %}
 <div class="max-w-3xl mx-auto px-4 py-8">
     <div class="mb-8">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">Join {{ organization.name }}</h1>
-        <p class="text-gray-600">Submit a request to join this {{ organization.get_type_display|lower }}</p>
+        <h1 class="text-3xl font-bold text-base-content mb-2">Join {{ organization.name }}</h1>
+        <p class="text-base-content/70">Submit a request to join this {{ organization.get_type_display|lower }}</p>
     </div>
 
     <div class="card bg-base-100 shadow-xl">
@@ -17,17 +17,17 @@
                     {% if organization.logo %}
                         <img src="{{ organization.logo.url }}" alt="{{ organization.name }}" class="h-16 w-16 rounded-lg object-contain">
                     {% else %}
-                        <div class="avatar placeholder">
+                        <div class="avatar avatar-placeholder">
                             <div class="bg-primary text-primary-content rounded-lg w-16">
                                 <span class="text-2xl">{{ organization.name.0|upper }}</span>
                             </div>
                         </div>
                     {% endif %}
                     <div class="flex-1">
-                        <h2 class="text-xl font-bold text-gray-900">{{ organization.name }}</h2>
-                        <p class="text-sm text-gray-600">{{ organization.get_type_display }}</p>
+                        <h2 class="text-xl font-bold text-base-content">{{ organization.name }}</h2>
+                        <p class="text-sm text-base-content/70">{{ organization.get_type_display }}</p>
                         {% if organization.description %}
-                        <p class="text-sm text-gray-600 mt-2">{{ organization.description|truncatewords:30 }}</p>
+                        <p class="text-sm text-base-content/70 mt-2">{{ organization.description|truncatewords:30 }}</p>
                         {% endif %}
                     </div>
                 </div>
@@ -62,19 +62,19 @@
                 {% endif %}
 
                 <!-- Message Field -->
-                <div class="form-control mb-6">
-                    <label class="label">
-                        <span class="label-text font-medium">{{ form.message.label }}</span>
+                <div class="fieldset mb-6">
+                    <label class="fieldset-label">
+                        <span class="text-sm text-base-content font-medium">{{ form.message.label }}</span>
                     </label>
                     {{ form.message }}
                     {% if form.message.help_text %}
-                    <label class="label">
-                        <span class="label-text-alt text-gray-500">{{ form.message.help_text }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-base-content/60">{{ form.message.help_text }}</span>
                     </label>
                     {% endif %}
                     {% if form.message.errors %}
-                    <label class="label">
-                        <span class="label-text-alt text-error">{{ form.message.errors.0 }}</span>
+                    <label class="fieldset-label">
+                        <span class="text-xs text-error">{{ form.message.errors.0 }}</span>
                     </label>
                     {% endif %}
                 </div>

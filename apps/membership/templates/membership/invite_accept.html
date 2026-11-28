@@ -10,7 +10,7 @@
             {% if organization.logo %}
             <img src="{{ organization.logo.url }}" alt="{{ organization.name }}" class="h-24 w-24 rounded-lg object-contain mb-2">
             {% else %}
-            <div class="avatar placeholder mb-2">
+            <div class="avatar avatar-placeholder mb-2">
                 <div class="bg-primary text-primary-content rounded-lg w-24">
                     <span class="text-4xl">{{ organization.name.0|upper }}</span>
                 </div>
@@ -18,10 +18,10 @@
             {% endif %}
 
             <h1 class="text-2xl font-bold">{{ organization.name }}</h1>
-            <p class="text-gray-500">{{ organization.get_type_display }}</p>
+            <p class="text-base-content/60">{{ organization.get_type_display }}</p>
 
             {% if organization.description %}
-            <p class="text-gray-600 mt-2 max-w-md">{{ organization.description|truncatewords:40 }}</p>
+            <p class="text-base-content/70 mt-2 max-w-md">{{ organization.description|truncatewords:40 }}</p>
             {% endif %}
 
             <div class="divider"></div>
@@ -66,7 +66,7 @@
 
             {% else %}
             <p class="text-lg mb-4">You've been invited to join <strong>{{ organization.name }}</strong>!</p>
-            <p class="text-gray-500 mb-4">Log in or create an account to accept this invitation.</p>
+            <p class="text-base-content/60 mb-4">Log in or create an account to accept this invitation.</p>
             <form method="post">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-primary btn-lg">

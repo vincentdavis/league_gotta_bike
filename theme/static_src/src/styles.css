@@ -12,7 +12,10 @@
   */
 @source "../../../**/*.{html,py,js}";
 
-/* Custom styles for better navbar contrast */
-.navbar-link {
-  @apply text-gray-700 hover:text-primary hover:bg-gray-50;
+/* Form labels: daisyUI 5's fieldset-label has no vertical padding, unlike the
+   daisyUI 4 .label it replaces. Restore a little breathing room and let long
+   help or error text wrap on small screens. */
+.fieldset-label {
+  padding-block: 0.25rem;
+  flex-wrap: wrap;
 }

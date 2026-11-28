@@ -15,49 +15,49 @@ class SponsorForm(forms.ModelForm):
         ]
         widgets = {
             'name': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'Enter sponsor name'
             }),
             'description': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 4,
                 'placeholder': 'Describe the sponsor...'
             }),
             'phone_number': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': '+1 (555) 123-4567'
             }),
             'url': forms.URLInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'https://example.com'
             }),
             'email': forms.EmailInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'contact@example.com'
             }),
             'contact_name': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'Contact person name'
             }),
             'contact_email': forms.EmailInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'person@example.com'
             }),
             'contact_phone': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': '+1 (555) 123-4567'
             }),
             'logo': forms.FileInput(attrs={
-                'class': 'file-input file-input-bordered w-full'
+                'class': 'file-input w-full'
             }),
             'banner_image': forms.FileInput(attrs={
-                'class': 'file-input file-input-bordered w-full'
+                'class': 'file-input w-full'
             }),
             'organization': forms.Select(attrs={
-                'class': 'select select-bordered w-full'
+                'class': 'select w-full'
             }),
             'status': forms.Select(attrs={
-                'class': 'select select-bordered w-full'
+                'class': 'select w-full'
             }),
         }
         help_texts = {

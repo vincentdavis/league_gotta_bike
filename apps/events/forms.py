@@ -29,67 +29,67 @@ class EventCreateForm(forms.ModelForm):
         ]
         widgets = {
             'title': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'Event title'
             }),
             'description': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 4,
                 'placeholder': 'Event description and details'
             }),
             'event_type': forms.Select(attrs={
-                'class': 'select select-bordered w-full'
+                'class': 'select w-full'
             }),
             'start_datetime': forms.DateTimeInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'datetime-local'
             }),
             'end_datetime': forms.DateTimeInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'datetime-local'
             }),
             'all_day': forms.CheckboxInput(attrs={
                 'class': 'checkbox checkbox-primary'
             }),
             'location': forms.TextInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'Event location or venue'
             }),
             'location_address': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 2,
                 'placeholder': 'Full address'
             }),
             'location_url': forms.URLInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'https://maps.google.com/...'
             }),
             'view_permissions': forms.Select(attrs={
-                'class': 'select select-bordered w-full'
+                'class': 'select w-full'
             }),
             'max_attendees': forms.NumberInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': 'Leave blank for unlimited'
             }),
             'registration_required': forms.CheckboxInput(attrs={
                 'class': 'checkbox checkbox-primary'
             }),
             'registration_deadline': forms.DateTimeInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'type': 'datetime-local'
             }),
             'cost': forms.NumberInput(attrs={
-                'class': 'input input-bordered w-full',
+                'class': 'input w-full',
                 'placeholder': '0.00',
                 'step': '0.01'
             }),
             'equipment_needed': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 3,
                 'placeholder': 'Required equipment or gear'
             }),
             'notes': forms.Textarea(attrs={
-                'class': 'textarea textarea-bordered w-full',
+                'class': 'textarea w-full',
                 'rows': 3,
                 'placeholder': 'Internal notes (not visible to attendees)'
             }),

@@ -22,15 +22,15 @@
                 <form method="post" class="space-y-3">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="sms_send">
-                    <div class="form-control">
-                        <label class="label" for="sms_phone">
-                            <span class="label-text">Phone number</span>
+                    <div class="fieldset">
+                        <label class="fieldset-label" for="sms_phone">
+                            <span class="text-sm text-base-content">Phone number</span>
                         </label>
                         <input
                             type="tel"
                             name="phone"
                             id="sms_phone"
-                            class="input input-bordered w-full"
+                            class="input w-full"
                             placeholder="+1 555 555 5555"
                             value="{{ sms_dest|default:'' }}"
                             autocomplete="off"
@@ -46,15 +46,15 @@
                     <form method="post" class="space-y-3">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="sms_verify">
-                        <div class="form-control">
-                            <label class="label" for="sms_code">
-                                <span class="label-text">Enter the code received</span>
+                        <div class="fieldset">
+                            <label class="fieldset-label" for="sms_code">
+                                <span class="text-sm text-base-content">Enter the code received</span>
                             </label>
                             <input
                                 type="text"
                                 name="code"
                                 id="sms_code"
-                                class="input input-bordered w-full text-center tracking-widest"
+                                class="input w-full text-center tracking-widest"
                                 inputmode="numeric"
                                 autocomplete="one-time-code"
                                 required
@@ -74,15 +74,15 @@
                 <form method="post" class="space-y-3">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="email_send">
-                    <div class="form-control">
-                        <label class="label" for="email_addr">
-                            <span class="label-text">Email address</span>
+                    <div class="fieldset">
+                        <label class="fieldset-label" for="email_addr">
+                            <span class="text-sm text-base-content">Email address</span>
                         </label>
                         <input
                             type="email"
                             name="email"
                             id="email_addr"
-                            class="input input-bordered w-full"
+                            class="input w-full"
                             placeholder="you@example.com"
                             value="{{ email_dest|default:'' }}"
                             autocomplete="off"
@@ -98,15 +98,15 @@
                     <form method="post" class="space-y-3">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="email_verify">
-                        <div class="form-control">
-                            <label class="label" for="email_code">
-                                <span class="label-text">Enter the code received</span>
+                        <div class="fieldset">
+                            <label class="fieldset-label" for="email_code">
+                                <span class="text-sm text-base-content">Enter the code received</span>
                             </label>
                             <input
                                 type="text"
                                 name="code"
                                 id="email_code"
-                                class="input input-bordered w-full text-center tracking-widest uppercase"
+                                class="input w-full text-center tracking-widest uppercase"
                                 autocapitalize="characters"
                                 autocorrect="off"
                                 spellcheck="false"

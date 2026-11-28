@@ -6,13 +6,13 @@
 {% block content %}
 <div class="px-4 sm:px-0">
     <!-- League Header -->
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
         <div class="flex items-start justify-between">
             <div class="flex items-center">
                 <img src="{% if league.logo %}{{ league.logo.url }}{% else %}{% static 'images/Default_League.png' %}{% endif %}" alt="{{ league.name }}" class="h-20 w-20 rounded-full object-contain mr-4">
                 <div>
-                    <h1 class="text-3xl font-bold text-gray-900">{{ league.name }}</h1>
-                    <p class="text-gray-500 mt-1">{{ league.get_type_display }}</p>
+                    <h1 class="text-3xl font-bold text-base-content">{{ league.name }}</h1>
+                    <p class="text-base-content/60 mt-1">{{ league.get_type_display }}</p>
                     <!-- Social Media Links -->
                     <div class="mt-2">
                         {% include "organizations/_social_media_links.html" with organization=league %}
@@ -34,44 +34,44 @@
     </div>
 
     <!-- Membership Actions Card -->
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 class="text-xl font-bold text-gray-900 mb-4">Membership</h2>
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
+        <h2 class="text-xl font-bold text-base-content mb-4">Membership</h2>
 
         {% if user.is_authenticated %}
             {% if user_membership %}
                 <!-- User is already a member -->
                 <div class="space-y-3">
                     {% if user_membership.status == 'active' %}
-                        <div class="flex items-center gap-2 text-green-600">
+                        <div class="flex items-center gap-2 text-success">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <span class="font-medium">Member since {{ user_membership.join_date|date:"M d, Y" }}</span>
                         </div>
-                        <p class="text-sm text-gray-600">Role: <span class="font-medium">{{ user_membership.get_permission_level_display }}</span></p>
+                        <p class="text-sm text-base-content/70">Role: <span class="font-medium">{{ user_membership.get_permission_level_display }}</span></p>
                     {% elif user_membership.status == 'prospect' %}
-                        <div class="flex items-center gap-2 text-yellow-600">
+                        <div class="flex items-center gap-2 text-warning">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <span class="font-medium">Pending Approval</span>
                         </div>
-                        <p class="text-sm text-gray-600">Request submitted: {{ user_membership.join_date|date:"M d, Y" }}</p>
+                        <p class="text-sm text-base-content/70">Request submitted: {{ user_membership.join_date|date:"M d, Y" }}</p>
                     {% elif user_membership.status == 'expired' %}
-                        <div class="flex items-center gap-2 text-gray-600">
+                        <div class="flex items-center gap-2 text-base-content/70">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <span class="font-medium">Membership Expired</span>
                         </div>
-                        <p class="text-sm text-gray-600">Your membership has expired</p>
+                        <p class="text-sm text-base-content/70">Your membership has expired</p>
                         {% if membership_open %}
                             <a href="{% url 'membership:request_join' org_id=league.pk %}" class="btn btn-primary btn-sm mt-2">
                                 Renew Membership
                             </a>
                         {% endif %}
                     {% else %}
-                        <div class="flex items-center gap-2 text-gray-600">
+                        <div class="flex items-center gap-2 text-base-content/70">
                             <span class="font-medium">Status: {{ user_membership.get_status_display }}</span>
                         </div>
                     {% endif %}
@@ -80,13 +80,13 @@
                 <!-- User is not a member -->
                 {% if membership_open %}
                     <div class="space-y-3">
-                        <div class="flex items-center gap-2 text-green-600">
+                        <div class="flex items-center gap-2 text-success">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                             <span class="font-medium">Open for new members</span>
                         </div>
-                        <p class="text-sm text-gray-600">Join this league to participate in events and connect with members.</p>
+                        <p class="text-sm text-base-content/70">Join this league to participate in events and connect with members.</p>
                         <a href="{% url 'membership:request_join' org_id=league.pk %}" class="btn btn-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -95,26 +95,26 @@
                         </a>
                     </div>
                 {% else %}
-                    <div class="flex items-center gap-2 text-gray-500">
+                    <div class="flex items-center gap-2 text-base-content/60">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                         <span class="font-medium">Membership Closed</span>
                     </div>
-                    <p class="text-sm text-gray-600 mt-2">This league is not currently accepting new members.</p>
+                    <p class="text-sm text-base-content/70 mt-2">This league is not currently accepting new members.</p>
                 {% endif %}
             {% endif %}
         {% else %}
             <!-- User is not authenticated -->
             {% if membership_open %}
                 <div class="space-y-3">
-                    <div class="flex items-center gap-2 text-green-600">
+                    <div class="flex items-center gap-2 text-success">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         <span class="font-medium">Open for new members</span>
                     </div>
-                    <p class="text-sm text-gray-600">Sign in to join this league.</p>
+                    <p class="text-sm text-base-content/70">Sign in to join this league.</p>
                     <a href="{% url 'account_login' %}?next={{ request.path }}" class="btn btn-primary">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
@@ -123,7 +123,7 @@
                     </a>
                 </div>
             {% else %}
-                <div class="flex items-center gap-2 text-gray-500">
+                <div class="flex items-center gap-2 text-base-content/60">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
@@ -135,11 +135,11 @@
 
     <!-- Chat Rooms Section -->
     {% if league.chat_rooms.exists %}
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">Communication</h2>
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
+        <h2 class="text-2xl font-bold text-base-content mb-4">Communication</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {% for room in league.chat_rooms.all %}
-            <a href="{{ room.get_absolute_url }}" class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow hover:border-primary">
+            <a href="{{ room.get_absolute_url }}" class="border border-base-300 rounded-lg p-4 hover:shadow-md transition-shadow hover:border-primary">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <div class="flex items-center gap-2">
@@ -147,29 +147,29 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-warning" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
                             </svg>
-                            <h3 class="text-lg font-semibold text-gray-900">News & Announcements</h3>
+                            <h3 class="text-lg font-semibold text-base-content">News & Announcements</h3>
                             {% else %}
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-info" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                             </svg>
-                            <h3 class="text-lg font-semibold text-gray-900">Chat</h3>
+                            <h3 class="text-lg font-semibold text-base-content">Chat</h3>
                             {% endif %}
                         </div>
                         {% if room.description %}
-                        <p class="text-sm text-gray-600 mt-2">{{ room.description }}</p>
+                        <p class="text-sm text-base-content/70 mt-2">{{ room.description }}</p>
                         {% endif %}
                         <div class="flex gap-4 mt-3">
                             <div class="text-sm">
-                                <span class="text-gray-500">Total messages:</span>
-                                <span class="font-semibold text-gray-900">{{ room.get_total_message_count }}</span>
+                                <span class="text-base-content/60">Total messages:</span>
+                                <span class="font-semibold text-base-content">{{ room.get_total_message_count }}</span>
                             </div>
                             <div class="text-sm">
-                                <span class="text-gray-500">Last 24h:</span>
+                                <span class="text-base-content/60">Last 24h:</span>
                                 <span class="font-semibold text-primary">{{ room.get_recent_message_count }}</span>
                             </div>
                         </div>
                     </div>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-base-content/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
                 </div>
@@ -180,9 +180,9 @@
     {% endif %}
 
     <!-- Events Section -->
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
         <div class="flex items-center justify-between mb-4">
-            <h2 class="text-2xl font-bold text-gray-900">Upcoming Events</h2>
+            <h2 class="text-2xl font-bold text-base-content">Upcoming Events</h2>
             {% if can_manage_events %}
             <a href="{% url 'events:event_create' org_slug=league.slug %}" class="btn btn-primary btn-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -196,19 +196,19 @@
         {% if events %}
         <div class="space-y-3">
             {% for event in events %}
-            <div class="p-4 border border-gray-200 rounded-lg hover:border-primary transition-colors">
+            <div class="p-4 border border-base-300 rounded-lg hover:border-primary transition-colors">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
-                        <h3 class="font-semibold text-gray-900">{{ event.title }}</h3>
+                        <h3 class="font-semibold text-base-content">{{ event.title }}</h3>
                         <div class="mt-2 space-y-1">
-                            <p class="text-sm text-gray-600">
+                            <p class="text-sm text-base-content/70">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                 </svg>
                                 {{ event.start_datetime|date:"M d, Y - g:i A" }}
                             </p>
                             {% if event.location %}
-                            <p class="text-sm text-gray-600">
+                            <p class="text-sm text-base-content/70">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -218,7 +218,7 @@
                             {% endif %}
                         </div>
                         {% if event.description %}
-                        <p class="text-gray-600 text-sm mt-2 line-clamp-2">{{ event.description }}</p>
+                        <p class="text-base-content/70 text-sm mt-2 line-clamp-2">{{ event.description }}</p>
                         {% endif %}
                     </div>
                     <div class="ml-4">
@@ -234,23 +234,23 @@
             {% endfor %}
         </div>
         {% else %}
-        <p class="text-gray-500">No upcoming events</p>
+        <p class="text-base-content/60">No upcoming events</p>
         {% endif %}
     </div>
 
     <!-- Sponsors Section -->
     {% if sponsors %}
-    <div class="bg-white shadow rounded-lg p-6 mb-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">Our Sponsors</h2>
+    <div class="bg-base-100 shadow rounded-lg p-6 mb-6">
+        <h2 class="text-2xl font-bold text-base-content mb-4">Our Sponsors</h2>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {% for sponsor in sponsors %}
-            <a href="{{ sponsor.get_absolute_url }}" class="border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-shadow block">
+            <a href="{{ sponsor.get_absolute_url }}" class="border border-base-300 rounded-lg p-4 hover:shadow-lg transition-shadow block">
                 {% if sponsor.logo %}
                 <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" class="h-16 w-16 object-contain mb-3 mx-auto">
                 {% endif %}
-                <h3 class="font-semibold text-gray-900 text-center mb-2">{{ sponsor.name }}</h3>
+                <h3 class="font-semibold text-base-content text-center mb-2">{{ sponsor.name }}</h3>
                 {% if sponsor.description %}
-                <p class="text-sm text-gray-600 line-clamp-2 text-center">{{ sponsor.description }}</p>
+                <p class="text-sm text-base-content/70 line-clamp-2 text-center">{{ sponsor.description }}</p>
                 {% endif %}
             </a>
             {% endfor %}
@@ -259,8 +259,8 @@
     {% endif %}
 
     <!-- Teams List -->
-    <div class="bg-white shadow rounded-lg p-6">
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">Teams</h2>
+    <div class="bg-base-100 shadow rounded-lg p-6">
+        <h2 class="text-2xl font-bold text-base-content mb-4">Teams</h2>
 
         {% if teams %}
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -269,7 +269,7 @@
             {% endfor %}
         </div>
         {% else %}
-        <p class="text-gray-500">No teams in this league yet.</p>
+        <p class="text-base-content/60">No teams in this league yet.</p>
         {% endif %}
     </div>
 </div>
