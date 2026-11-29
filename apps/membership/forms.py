@@ -4,9 +4,26 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 
+from apps.organizations.permissions import assignable_levels
+
 from .models import Membership, InviteLink
 
 User = get_user_model()
+
+
+def _limit_level_choices(field, actor_membership, allowed=None):
+    """Restrict a permission_level field to the levels the acting member may grant.
+
+    Args:
+        field: The form's permission_level ChoiceField
+        actor_membership: The acting user's active Membership, or None
+        allowed: Optional subset of levels this form ever offers
+    """
+    levels = assignable_levels(actor_membership)
+    if allowed is not None:
+        levels = [level for level in levels if level in allowed]
+    labels = dict(Membership.PERMISSION_LEVEL_CHOICES)
+    field.choices = [(level, labels[level]) for level in levels]
 
 
 class MembershipInviteForm(forms.Form):
@@ -48,10 +65,15 @@ class MembershipInviteForm(forms.Form):
         help_text='Add a personal message to the invitation (optional)'
     )
 
-    def __init__(self, organization=None, *args, **kwargs):
-        """Initialize form with organization context."""
+    def __init__(self, organization=None, actor_membership=None, *args, **kwargs):
+        """Initialize form with organization context and the inviter's allowed levels."""
         super().__init__(*args, **kwargs)
         self.organization = organization
+        _limit_level_choices(
+            self.fields["permission_level"],
+            actor_membership,
+            allowed=(Membership.MEMBER, Membership.MANAGER, Membership.ADMIN),
+        )
 
     def clean_user_identifier(self):
         """Validate that the user exists and is not already a member."""
@@ -94,6 +116,11 @@ class MembershipPermissionUpdateForm(forms.ModelForm):
                 'class': 'select w-full'
             })
         }
+
+    def __init__(self, *args, actor_membership=None, **kwargs):
+        """Limit the level choices to what the acting member may grant."""
+        super().__init__(*args, **kwargs)
+        _limit_level_choices(self.fields["permission_level"], actor_membership)
 
     def clean_permission_level(self):
         """Validate permission level changes."""
@@ -203,6 +230,18 @@ class MembershipRequestDecisionForm(forms.Form):
         label='Admin Note',
         help_text='Internal note (not visible to the requester)'
     )
+
+    def __init__(self, *args, actor_membership=None, instance=None, **kwargs):
+        """Limit the approval levels to what the deciding member may grant.
+
+        ``instance`` is accepted (and ignored) because UpdateView passes it.
+        """
+        super().__init__(*args, **kwargs)
+        _limit_level_choices(
+            self.fields["permission_level"],
+            actor_membership,
+            allowed=(Membership.MEMBER, Membership.MANAGER),
+        )
 
 
 class MemberRoleManagementForm(forms.Form):

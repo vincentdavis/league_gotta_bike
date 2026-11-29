@@ -179,8 +179,12 @@
                                     <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
                                         <li><a href="{% url 'membership:member_detail' membership_id=membership.id %}">View Details</a></li>
                                         {% if can_admin and membership.user != user %}
+                                        {% if membership.permission_level != 'owner' or user_membership.permission_level == 'owner' %}
                                         <li><a href="{% url 'membership:role_update' membership_id=membership.id %}">Change Role</a></li>
+                                        {% endif %}
+                                        {% if user_membership.permission_level == 'owner' or membership.permission_level == 'member' or membership.permission_level == 'manager' %}
                                         <li><a href="{% url 'membership:member_remove' membership_id=membership.id %}" class="text-error">Remove Member</a></li>
+                                        {% endif %}
                                         {% endif %}
                                     </ul>
                                 </div>

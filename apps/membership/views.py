@@ -12,8 +12,11 @@ from django.views.generic import DeleteView, DetailView, FormView, ListView, Upd
 from apps.organizations.mixins import UserNameRequiredMixin
 from apps.organizations.models import Organization
 from apps.organizations.permissions import (
+    OrgAdminRequiredMixin,
     OrgMemberManagerRequiredMixin,
     OrgMemberRequiredMixin,
+    can_change_permission_level,
+    can_remove_member,
     get_user_membership,
     is_org_member,
 )
@@ -151,6 +154,8 @@ class MemberDetailView(OrgMemberRequiredMixin, DetailView):
         context['organization'] = self.object.organization
         context['user_membership'] = get_user_membership(self.request.user, self.object.organization)
         context['breadcrumb_section'] = 'Members'
+        context['can_change_level'] = can_change_permission_level(context['user_membership'], self.object)
+        context['can_remove'] = can_remove_member(context['user_membership'], self.object)
         return context
 
 
@@ -250,6 +255,23 @@ class MembershipRequestDecisionView(OrgMemberManagerRequiredMixin, UpdateView):
         """Get organization from membership."""
         return self.get_object().organization
 
+    def get_queryset(self):
+        """Only pending join requests can be decided; existing members are off limits."""
+        return Membership.objects.filter(status=Membership.PROSPECT)
+
+    def get_form_kwargs(self):
+        """Limit approval levels to what the deciding member may grant."""
+        kwargs = super().get_form_kwargs()
+        kwargs['actor_membership'] = get_user_membership(self.request.user, self.get_organization())
+        return kwargs
+
+    def form_invalid(self, form):
+        """Report the problem on the request list instead of re-rendering the form."""
+        for errors in form.errors.values():
+            for error in errors:
+                messages.error(self.request, error)
+        return redirect('membership:request_list', slug=self.get_organization().slug)
+
     def form_valid(self, form):
         """Process the decision."""
         action = form.cleaned_data['action']
@@ -288,7 +310,9 @@ class MembershipInviteView(OrgMemberManagerRequiredMixin, FormView):
     def get_form_kwargs(self):
         """Pass organization to form."""
         kwargs = super().get_form_kwargs()
-        kwargs['organization'] = self.get_organization()
+        organization = self.get_organization()
+        kwargs['organization'] = organization
+        kwargs['actor_membership'] = get_user_membership(self.request.user, organization)
         return kwargs
 
     def get_context_data(self, **kwargs):
@@ -390,8 +414,8 @@ class MembershipLeaveView(LoginRequiredMixin, View):
 
 # Role Management
 
-class MembershipRoleUpdateView(OrgMemberManagerRequiredMixin, UpdateView):
-    """View for updating a member's role."""
+class MembershipRoleUpdateView(OrgAdminRequiredMixin, UpdateView):
+    """View for changing a member's permission level (Owners and Admins only)."""
 
     model = Membership
     form_class = MembershipPermissionUpdateForm
@@ -401,6 +425,18 @@ class MembershipRoleUpdateView(OrgMemberManagerRequiredMixin, UpdateView):
     def get_organization(self):
         """Get organization from membership."""
         return self.get_object().organization
+
+    def test_func(self):
+        """Allow only Owners/Admins, never on themselves, and only Owners on Owners."""
+        target = self.get_object()
+        actor = get_user_membership(self.request.user, target.organization)
+        return can_change_permission_level(actor, target)
+
+    def get_form_kwargs(self):
+        """Limit level choices to what the acting member may grant."""
+        kwargs = super().get_form_kwargs()
+        kwargs['actor_membership'] = get_user_membership(self.request.user, self.get_organization())
+        return kwargs
 
     def form_valid(self, form):
         """Update member role."""
@@ -510,6 +546,12 @@ class MembershipRemoveView(OrgMemberManagerRequiredMixin, DeleteView):
     def get_organization(self):
         """Get organization from membership."""
         return self.get_object().organization
+
+    def test_func(self):
+        """Owners remove anyone; others only members ranked below them."""
+        target = self.get_object()
+        actor = get_user_membership(self.request.user, target.organization)
+        return can_remove_member(actor, target)
 
     def get_success_url(self):
         """Redirect to member list."""
@@ -655,13 +697,15 @@ class SubOrgMemberManagementView(OrgMemberManagerRequiredMixin, View):
                     status=Membership.ACTIVE
                 )
 
-            # Members to remove (currently in sub-org but not selected)
-            members_to_remove = current_member_ids - valid_selected_ids
-            Membership.objects.filter(
-                organization=sub_org,
-                user_id__in=members_to_remove,
-                status=Membership.ACTIVE
-            ).delete()
+            # Members to remove (currently in sub-org but not selected). Only members the
+            # actor outranks can be removed, so a Manager can't drop the sub-org's Owner.
+            actor = get_user_membership(request.user, sub_org)
+            removable = [
+                m for m in current_memberships.filter(user_id__in=current_member_ids - valid_selected_ids)
+                if can_remove_member(actor, m)
+            ]
+            members_to_remove = {m.user_id for m in removable}
+            Membership.objects.filter(pk__in=[m.pk for m in removable]).delete()
 
         added_count = len(members_to_add)
         removed_count = len(members_to_remove)

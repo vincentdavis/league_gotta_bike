@@ -125,6 +125,90 @@ def can_create_sub_organization(user, parent_team):
     return can_manage_members(user, parent_team)
 
 
+
+# Permission-level assignment rules
+#
+# Only Owners and Admins assign permission levels (see the permission matrix in CLAUDE.md).
+# Nobody can grant a level above their own, only Owners grant or change Owner, and nobody
+# changes their own level (an Owner who wants to step down asks another Owner).
+
+LEVEL_RANK = {
+    Membership.MEMBER: 0,
+    Membership.MANAGER: 1,
+    Membership.ADMIN: 2,
+    Membership.OWNER: 3,
+}
+
+
+def assignable_levels(actor_membership):
+    """Return the permission levels the actor may grant, lowest first.
+
+    Owners may grant any level, Admins up to Admin, Managers only Member (when inviting,
+    approving a join request or importing), and everyone else nothing.
+
+    Args:
+        actor_membership: The acting user's active Membership, or None
+
+    Returns:
+        list[str]: Permission level values the actor may assign
+    """
+    if actor_membership is None:
+        return []
+    level = actor_membership.permission_level
+    if level == Membership.OWNER:
+        return [Membership.MEMBER, Membership.MANAGER, Membership.ADMIN, Membership.OWNER]
+    if level == Membership.ADMIN:
+        return [Membership.MEMBER, Membership.MANAGER, Membership.ADMIN]
+    if level == Membership.MANAGER:
+        return [Membership.MEMBER]
+    return []
+
+
+def can_change_permission_level(actor_membership, target_membership):
+    """Check whether the actor may change the target member's permission level.
+
+    Args:
+        actor_membership: The acting user's active Membership, or None
+        target_membership: The Membership being changed
+
+    Returns:
+        bool: True for Owners and Admins acting on someone else, except Admins acting on an Owner
+    """
+    if actor_membership is None or actor_membership.organization_id != target_membership.organization_id:
+        return False
+    if actor_membership.pk == target_membership.pk:
+        return False
+    if actor_membership.permission_level not in (Membership.OWNER, Membership.ADMIN):
+        return False
+    if target_membership.permission_level == Membership.OWNER:
+        return actor_membership.permission_level == Membership.OWNER
+    return True
+
+
+def can_remove_member(actor_membership, target_membership):
+    """Check whether the actor may remove the target member from the organization.
+
+    Owners may remove anyone; everyone else only members ranked below them, so Admins
+    remove Managers and Members, and Managers remove Members. Leaving is a separate view.
+
+    Args:
+        actor_membership: The acting user's active Membership, or None
+        target_membership: The Membership being removed
+
+    Returns:
+        bool: True if the removal is allowed
+    """
+    if actor_membership is None or actor_membership.organization_id != target_membership.organization_id:
+        return False
+    if actor_membership.pk == target_membership.pk:
+        return False
+    if actor_membership.permission_level == Membership.OWNER:
+        return True
+    if actor_membership.permission_level not in (Membership.ADMIN, Membership.MANAGER):
+        return False
+    return LEVEL_RANK[target_membership.permission_level] < LEVEL_RANK[actor_membership.permission_level]
+
+
 # View Mixins
 
 class OrgOwnerRequiredMixin(UserPassesTestMixin):
