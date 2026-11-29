@@ -10,10 +10,12 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.generic import FormView, TemplateView
 
-from allauth.account.internal.flows.email_verification_by_code import (
-    EmailVerificationProcess,
+import logfire
+from allauth.account.internal.flows.email_verification import (
+    consume_email_verification_rate_limit,
 )
 from allauth.account.views import ConfirmEmailVerificationCodeView
+from allauth.core.exceptions import RateLimited
 
 from apps.membership.models import Membership
 from apps.messaging.models import ChatRoom
@@ -63,80 +65,77 @@ def profile(request):
 
 
 class CustomConfirmEmailVerificationCodeView(ConfirmEmailVerificationCodeView):
-    """Custom view to handle email verification code confirmation with resend functionality."""
+    """Email verification code page with a "Resend code" button.
+
+    Resending reuses allauth's pending verification process (``self._process``,
+    set up in ``dispatch``), so the new code goes to the same signup or email
+    change. On top of allauth's per-process resend cap
+    (``ACCOUNT_EMAIL_VERIFICATION_SUPPORTS_RESEND``) we enforce a 60-second
+    cooldown between resends.
+    """
+
+    RESEND_COOLDOWN = timedelta(seconds=60)
+    RESEND_SESSION_KEY = 'last_verification_resend'
+
+    def _resend_cooldown_active(self):
+        last_resend = self.request.session.get(self.RESEND_SESSION_KEY)
+        if not last_resend:
+            return False
+        try:
+            last_resend_time = datetime.fromisoformat(last_resend)
+        except (TypeError, ValueError):
+            return False
+        return timezone.now() - last_resend_time <= self.RESEND_COOLDOWN
 
     def get_context_data(self, **kwargs):
-        """Add can_resend flag to context for rate limiting."""
+        """Hide the resend button while the cooldown runs or the cap is reached."""
         context = super().get_context_data(**kwargs)
-
-        # Check if user can resend (rate limiting: max 1 resend per 60 seconds)
-        last_resend = self.request.session.get('last_verification_resend')
-        if last_resend:
-            last_resend_time = datetime.fromisoformat(last_resend)
-            time_since_last = timezone.now() - last_resend_time
-            context['can_resend'] = time_since_last > timedelta(seconds=60)
-        else:
-            context['can_resend'] = True
-
+        cooldown_active = self._resend_cooldown_active()
+        context['resend_cooldown_active'] = cooldown_active
+        context['can_resend'] = context.get('can_resend', False) and not cooldown_active
         return context
 
     def post(self, request, *args, **kwargs):
         """Handle both code confirmation and resend requests."""
-        # Check if this is a resend request
         if request.POST.get('action') == 'resend':
             return self.handle_resend(request)
-
-        # Otherwise, handle normal code confirmation
         return super().post(request, *args, **kwargs)
 
     def handle_resend(self, request):
-        """Handle resending the verification email."""
-        # Check rate limiting
-        last_resend = request.session.get('last_verification_resend')
-        if last_resend:
-            last_resend_time = datetime.fromisoformat(last_resend)
-            time_since_last = timezone.now() - last_resend_time
-            if time_since_last <= timedelta(seconds=60):
-                messages.warning(
-                    request,
-                    'Please wait at least 60 seconds before requesting another code.'
-                )
-                return self.get(request, *args, **kwargs)
+        """Send a new code for the pending verification, then redirect back."""
+        redirect_to = self.passthrough_next_url(request.path)
 
-        # Get the email address from the process
-        try:
-            # Retrieve the email from session or form
-            email = request.session.get('account_email_verification_email')
+        if self._resend_cooldown_active():
+            messages.warning(
+                request,
+                'Please wait at least 60 seconds before requesting another code.'
+            )
+            return redirect(redirect_to)
 
-            if email:
-                # Initiate a new email verification process
-                process = EmailVerificationProcess.initiate(
-                    request=request,
-                    user=request.user if request.user.is_authenticated else None,
-                    email=email,
-                )
-                process.send()
-
-                # Update session with last resend time
-                request.session['last_verification_resend'] = timezone.now().isoformat()
-
-                messages.success(
-                    request,
-                    f'A new verification code has been sent to {email}.'
-                )
-            else:
-                messages.error(
-                    request,
-                    'Unable to resend verification email. Please try signing up again.'
-                )
-        except Exception as e:
+        if not self._process.can_resend:
             messages.error(
                 request,
-                'An error occurred while resending the verification email. Please try again.'
+                'You have reached the maximum number of resends. Please try signing up again.'
             )
+            return redirect(redirect_to)
 
-        # Redirect to the same page to show the form again
-        return self.get(request, *args, **kwargs)
+        # allauth allows one verification email per address every few seconds and
+        # answers with a bare 429 page when exceeded; show a message instead.
+        if not consume_email_verification_rate_limit(request, self._process.email, dry_run=True):
+            messages.warning(request, 'Please wait a few seconds before requesting another code.')
+            return redirect(redirect_to)
+
+        try:
+            self._process.resend()
+        except RateLimited:
+            messages.error(request, 'Too many attempts. Please try again later.')
+            return redirect(redirect_to)
+
+        request.session[self.RESEND_SESSION_KEY] = timezone.now().isoformat()
+        email = self._process.email
+        logfire.info('Email verification code resent', user_id=getattr(self._process.user, 'pk', None))
+        messages.success(request, f'A new verification code has been sent to {email}.')
+        return redirect(redirect_to)
 
 
 class AccountHomeView(LoginRequiredMixin, TemplateView):
