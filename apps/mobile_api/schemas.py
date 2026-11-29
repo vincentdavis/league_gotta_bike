@@ -11,9 +11,14 @@ from typing import Optional
 # Authentication Schemas
 
 class LoginSchema(Schema):
-    """Login request schema."""
+    """Login request schema.
+
+    ``mfa_code`` is required for users with two-factor authentication: a TOTP
+    code from their authenticator app or one of their recovery codes.
+    """
     username: str
     password: str
+    mfa_code: Optional[str] = None
 
 
 class TokenResponseSchema(Schema):

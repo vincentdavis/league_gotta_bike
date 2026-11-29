@@ -27,10 +27,12 @@ class SuccessResponse(Schema):
 
 
 def get_client_ip(request: HttpRequest) -> str | None:
-    """Extract client IP address from request."""
-    x_forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
-    if x_forwarded_for:
-        return x_forwarded_for.split(",")[0].strip()
+    """Return the client IP address.
+
+    Daphne already resolves the visitor's IP from Railway's X-Real-IP header into
+    REMOTE_ADDR (see entrypoint.sh). X-Forwarded-For is not read here: its first
+    entry is a Cloudflare edge address on Railway, and a client can forge it.
+    """
     return request.META.get("REMOTE_ADDR")
 
 

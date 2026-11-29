@@ -29,4 +29,8 @@ if [ -z "$BIND_HOST" ]; then
 fi
 # exec makes Daphne PID 1, so it receives Railway's SIGTERM and shuts down cleanly.
 echo "Starting Daphne server on ${BIND_HOST} port ${PORT:-8000}..."
-exec uv run daphne -b "$BIND_HOST" -p "${PORT:-8000}" --proxy-headers league_gotta_bike.asgi:application
+# Client IP: Railway's edge sits behind Cloudflare, so the first X-Forwarded-For entry it
+# forwards is a Cloudflare edge address shared by many visitors. Railway puts the visitor's
+# real IP in X-Real-IP, so Daphne reads the address from that header instead. REMOTE_ADDR
+# then holds the visitor's IP, which allauth's per-IP login rate limits key on.
+exec uv run daphne -b "$BIND_HOST" -p "${PORT:-8000}" --proxy-headers --proxy-headers-host X-Real-IP league_gotta_bike.asgi:application
