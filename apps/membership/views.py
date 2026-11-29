@@ -265,6 +265,22 @@ class MembershipRequestDecisionView(OrgMemberManagerRequiredMixin, UpdateView):
         kwargs['actor_membership'] = get_user_membership(self.request.user, self.get_organization())
         return kwargs
 
+    def get_context_data(self, **kwargs):
+        """Add the applicant's details for the reviewer."""
+        context = super().get_context_data(**kwargs)
+        applicant = self.object.user
+        context['organization'] = self.object.organization
+        context['breadcrumb_section'] = 'Join requests'
+        context['applicant'] = applicant
+        context['email_verified'] = EmailAddress.objects.filter(user=applicant, verified=True).exists()
+        context['other_organizations'] = (
+            Membership.objects.filter(user=applicant, status=Membership.ACTIVE)
+            .exclude(organization=self.object.organization)
+            .select_related('organization')
+            .order_by('organization__name')
+        )
+        return context
+
     def form_invalid(self, form):
         """Report the problem on the request list instead of re-rendering the form."""
         for errors in form.errors.values():

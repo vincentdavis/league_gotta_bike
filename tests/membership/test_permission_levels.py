@@ -235,3 +235,75 @@ class CSVImportTests(PermissionLevelTestBase):
     def test_owner_can_grant_owner_by_csv(self):
         self.import_csv(Membership.OWNER, "admin@example.com,A,R,admin,owner,active\n")
         self.assertEqual(self.level_of(Membership.ADMIN), Membership.OWNER)
+
+
+class RequestDecisionPageTests(PermissionLevelTestBase):
+    """The Review page for a pending join request renders and drives the decision."""
+
+    def setUp(self):
+        super().setUp()
+        self.applicant = make_user("applicant", phone_verified=False)
+        self.request_membership = Membership.objects.create(
+            user=self.applicant, organization=self.team, permission_level=Membership.MEMBER, status=Membership.PROSPECT
+        )
+        self.url = reverse("membership:request_decision", kwargs={"membership_id": self.request_membership.pk})
+
+    def test_admin_sees_review_page(self):
+        self.client.force_login(self.users[Membership.ADMIN])
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "membership/request_decision.html")
+        self.assertContains(response, "Review Join Request")
+        self.assertContains(response, "Applicant Rider")
+        self.assertContains(response, "applicant@example.com")
+        self.assertContains(response, 'value="approve"')
+        self.assertContains(response, 'value="reject"')
+        # Admins may approve as Member or Manager, so they get a choice.
+        self.assertContains(response, '<select name="permission_level"')
+        self.assertContains(response, f'<option value="{Membership.MANAGER}"')
+
+    def test_manager_gets_member_only(self):
+        self.client.force_login(self.users[Membership.MANAGER])
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, '<select name="permission_level"')
+        self.assertContains(response, f'type="hidden" name="permission_level" value="{Membership.MEMBER}"')
+
+    def test_member_cannot_open_review_page(self):
+        self.client.force_login(self.users[Membership.MEMBER])
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+
+    def test_outsider_cannot_open_review_page(self):
+        self.client.force_login(make_user("outsider"))
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+
+    def test_shows_other_active_organizations(self):
+        other = Organization.objects.create(type=Organization.TEAM, name="Mesa Movers", slug="mesa-movers")
+        Membership.objects.create(user=self.applicant, organization=other, status=Membership.ACTIVE)
+        self.client.force_login(self.users[Membership.ADMIN])
+        self.assertContains(self.client.get(self.url), "Mesa Movers")
+
+    def test_warns_when_verification_required(self):
+        self.team.require_verified_phone = True
+        self.team.save()
+        self.client.force_login(self.users[Membership.ADMIN])
+        self.assertContains(self.client.get(self.url), "requires a verified")
+
+    def test_admin_approves_as_manager(self):
+        self.client.force_login(self.users[Membership.ADMIN])
+        response = self.client.post(self.url, {"action": "approve", "permission_level": Membership.MANAGER})
+        self.assertRedirects(response, reverse("membership:request_list", kwargs={"slug": self.team.slug}))
+        self.request_membership.refresh_from_db()
+        self.assertEqual(self.request_membership.status, Membership.ACTIVE)
+        self.assertEqual(self.request_membership.permission_level, Membership.MANAGER)
+
+    def test_admin_rejects(self):
+        self.client.force_login(self.users[Membership.ADMIN])
+        response = self.client.post(self.url, {"action": "reject", "permission_level": Membership.MEMBER})
+        self.assertRedirects(response, reverse("membership:request_list", kwargs={"slug": self.team.slug}))
+        self.assertFalse(Membership.objects.filter(pk=self.request_membership.pk).exists())
+
+    def test_request_list_links_to_review_page(self):
+        self.client.force_login(self.users[Membership.ADMIN])
+        response = self.client.get(reverse("membership:request_list", kwargs={"slug": self.team.slug}))
+        self.assertContains(response, self.url)

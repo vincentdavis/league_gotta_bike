@@ -1,0 +1,155 @@
+{% extends "organizations/base.html" %}
+
+{% block title %}Review Request - {{ applicant.get_full_name }} - {{ organization.name }} - League Gotta Bike{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-8">
+    <div class="mb-6 flex items-center justify-between gap-4 flex-wrap">
+        <div>
+            <h1 class="text-3xl font-bold text-base-content">Review Join Request</h1>
+            <p class="text-base-content/70">{{ organization.name }}</p>
+        </div>
+        <a href="{% url 'membership:request_list' slug=organization.slug %}" class="btn btn-ghost btn-sm">
+            &larr; All requests
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <!-- Applicant header -->
+            <div class="flex items-center gap-4">
+                {% if applicant.avatar %}
+                    <div class="avatar">
+                        <div class="w-16 rounded-full">
+                            <img src="{{ applicant.avatar.url }}" alt="{{ applicant.get_full_name }}" />
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="avatar avatar-placeholder">
+                        <div class="bg-warning text-warning-content rounded-full w-16">
+                            <span class="text-xl">{{ applicant.first_name.0|upper }}{{ applicant.last_name.0|upper }}</span>
+                        </div>
+                    </div>
+                {% endif %}
+                <div class="flex-1 min-w-0">
+                    <h2 class="text-2xl font-bold text-base-content break-words">{{ applicant.get_full_name|default:applicant.username }}</h2>
+                    <p class="text-sm text-base-content/60">@{{ applicant.username }}</p>
+                </div>
+                <span class="badge badge-warning">Pending</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Request details -->
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <dt class="text-xs uppercase tracking-wide text-base-content/60">Email</dt>
+                    <dd class="mt-1 flex flex-wrap items-center gap-2 text-base-content break-all">
+                        {{ applicant.email|default:"&mdash;" }}
+                        {% if email_verified %}
+                            <span class="badge badge-success badge-sm">Verified</span>
+                        {% else %}
+                            <span class="badge badge-ghost badge-sm">Not verified</span>
+                        {% endif %}
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-xs uppercase tracking-wide text-base-content/60">Phone</dt>
+                    <dd class="mt-1 flex flex-wrap items-center gap-2 text-base-content">
+                        {% if applicant.phone_number %}
+                            {{ applicant.phone_number }}
+                            {% if applicant.phone_verified %}
+                                <span class="badge badge-success badge-sm">Verified</span>
+                            {% else %}
+                                <span class="badge badge-ghost badge-sm">Not verified</span>
+                            {% endif %}
+                        {% else %}
+                            <span class="text-base-content/50">Not provided</span>
+                        {% endif %}
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-xs uppercase tracking-wide text-base-content/60">Requested</dt>
+                    <dd class="mt-1 text-base-content">{{ object.join_date|date:"M d, Y" }}</dd>
+                </div>
+                <div>
+                    <dt class="text-xs uppercase tracking-wide text-base-content/60">Racing age</dt>
+                    <dd class="mt-1 flex flex-wrap items-center gap-2 text-base-content">
+                        {% if applicant.dob %}
+                            {{ applicant.racing_age }}
+                            {% if applicant.UNDER18 %}<span class="badge badge-info badge-sm">Youth athlete</span>{% endif %}
+                        {% else %}
+                            <span class="text-base-content/50">Not provided</span>
+                        {% endif %}
+                    </dd>
+                </div>
+                <div class="sm:col-span-2">
+                    <dt class="text-xs uppercase tracking-wide text-base-content/60">Other organizations</dt>
+                    <dd class="mt-1">
+                        {% if other_organizations %}
+                            <div class="flex flex-wrap gap-1">
+                                {% for m in other_organizations %}
+                                    <span class="badge badge-outline">{{ m.organization.name }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <span class="text-base-content/50">None</span>
+                        {% endif %}
+                    </dd>
+                </div>
+            </dl>
+
+            {% if organization.require_verified_email and not email_verified or organization.require_verified_phone and not applicant.phone_verified %}
+                <div role="alert" class="alert alert-warning mt-4">
+                    <span class="text-sm">
+                        {{ organization.name }} requires a verified
+                        {% if organization.require_verified_email and not email_verified %}email{% endif %}{% if organization.require_verified_email and not email_verified and organization.require_verified_phone and not applicant.phone_verified %} and {% endif %}{% if organization.require_verified_phone and not applicant.phone_verified %}phone number{% endif %},
+                        and this applicant hasn't verified it yet.
+                    </span>
+                </div>
+            {% endif %}
+
+            <div class="divider"></div>
+
+            <!-- Decision -->
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div role="alert" class="alert alert-error mb-4">
+                        {% for error in form.non_field_errors %}<span>{{ error }}</span>{% endfor %}
+                    </div>
+                {% endif %}
+
+                <fieldset class="fieldset mb-6 min-w-0">
+                    <legend class="fieldset-legend text-base-content">If approved, join as</legend>
+                    {% if form.permission_level.field.choices|length > 1 %}
+                        {{ form.permission_level }}
+                        <p class="text-xs text-base-content/60 whitespace-normal">Permission level controls what they can do. Add roles like Coach or Parent after approving.</p>
+                    {% else %}
+                        {% for value, label in form.permission_level.field.choices %}
+                            <input type="hidden" name="{{ form.permission_level.html_name }}" value="{{ value }}">
+                            <div><span class="badge badge-primary">{{ label }}</span></div>
+                        {% endfor %}
+                        <p class="text-xs text-base-content/60 whitespace-normal">You can add roles like Coach or Parent after approving.</p>
+                    {% endif %}
+                    {% if form.permission_level.errors %}
+                        <p class="text-xs text-error whitespace-normal">{{ form.permission_level.errors.0 }}</p>
+                    {% endif %}
+                </fieldset>
+
+                <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
+                    <a href="{% url 'membership:request_list' slug=organization.slug %}" class="btn btn-ghost">Cancel</a>
+                    <button type="submit" name="action" value="reject" class="btn btn-error"
+                            onclick="return confirm('Reject the request from {{ applicant.get_full_name|escapejs }}?');">
+                        Reject
+                    </button>
+                    <button type="submit" name="action" value="approve" class="btn btn-primary">
+                        Approve
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
