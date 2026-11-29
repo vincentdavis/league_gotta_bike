@@ -102,16 +102,25 @@ def decode_token(token: str) -> Optional[Dict[str, Any]]:
 
 
 def get_user_from_token(token: str) -> Optional[User]:
-    """Get user instance from a valid JWT token.
+    """Get the user for a valid JWT access token.
+
+    Only access tokens authenticate requests. Refresh tokens (and any token
+    without ``token_type: access``) are rejected, so a 30-day refresh token
+    cannot be used in place of a 1-hour access token. Inactive users are
+    rejected too.
 
     Args:
         token: JWT token string
 
     Returns:
-        User instance if token is valid and user exists, None otherwise
+        User instance if token is a valid access token for an active user, None otherwise
     """
     payload = decode_token(token)
     if not payload:
+        return None
+
+    if payload.get('token_type') != 'access':
+        logfire.warn("Token is not an access token", token_type=payload.get('token_type'))
         return None
 
     user_id = payload.get('user_id')
@@ -120,10 +129,10 @@ def get_user_from_token(token: str) -> Optional[User]:
         return None
 
     try:
-        user = User.objects.get(id=user_id)
+        user = User.objects.get(id=user_id, is_active=True)
         return user
     except User.DoesNotExist:
-        logfire.warn("User not found for token", user_id=user_id)
+        logfire.warn("Active user not found for token", user_id=user_id)
         return None
 
 

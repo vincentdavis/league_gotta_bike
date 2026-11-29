@@ -30,8 +30,9 @@ COPY . .
 # Install the project itself.
 RUN uv sync --frozen --no-dev
 
-# Build Tailwind CSS
-RUN uv run python manage.py tailwind build
+# Build Tailwind CSS. --skip-checks (it must come before the subcommand): the build has no
+# SECRET_KEY, and the production SECRET_KEY check runs at deploy time via migrate instead.
+RUN uv run python manage.py tailwind --skip-checks build
 
 # Collect static files (WhiteNoise serves from this directory)
 RUN uv run python manage.py collectstatic --noinput
