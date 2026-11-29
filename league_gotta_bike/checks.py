@@ -2,7 +2,8 @@
 
 ``manage.py migrate`` runs system checks, and entrypoint.sh runs migrate with ``set -e`` before
 starting Daphne, so an Error here stops a misconfigured deploy before it takes traffic.
-collectstatic skips checks, so the Docker build (which has no SECRET_KEY) is unaffected.
+The Docker build has no SECRET_KEY: collectstatic skips checks on its own, and the Dockerfile
+runs `tailwind --skip-checks build`.
 """
 
 from django.conf import settings
